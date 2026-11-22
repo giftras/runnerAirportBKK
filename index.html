@@ -122,6 +122,13 @@
       <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuVenue">Venue</span>
     </button>
 
+    <button onclick="switchSection('hotel')" data-section="hotel" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="bed-double" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuHotel">Hotel</span>
+    </button>
+
     <button onclick="switchSection('contact')" data-section="contact" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
       <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
         <i data-lucide="phone-call" class="w-5 h-5"></i>
@@ -185,6 +192,14 @@
           <div class="flex items-center gap-3">
             <i data-lucide="building-2" class="w-4 h-4"></i>
             <span data-i18n="menuVenue">Venue Guide</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="hotel" onclick="switchSection('hotel')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="bed-double" class="w-4 h-4"></i>
+            <span data-i18n="menuHotel">Hotels</span>
           </div>
           <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
         </button>
@@ -261,7 +276,7 @@
         <!-- Quick Access Section (Matching 4-Column Cards) -->
         <div>
           <h2 class="text-lg font-bold text-brand-text mb-4" data-i18n="quickAccessTitle">Quick access</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             
             <!-- Card 1: Duty Schedule -->
             <button type="button" onclick="switchSection('schedule')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
@@ -290,9 +305,18 @@
               <p class="text-xs text-slate-400 leading-relaxed" data-i18n="qa3Desc">Terminal floors (B to 4), services & facilities.</p>
             </button>
 
-            <!-- Card 4: Contact -->
+            <!-- Card 4: Hotels -->
+            <button type="button" onclick="switchSection('hotel')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <i data-lucide="bed-double" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa5Title">Hotels</h3>
+              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="qa5Desc">Delegate hotels list & Google Maps GPS links.</p>
+            </button>
+
+            <!-- Card 5: Contact -->
             <button type="button" onclick="switchSection('contact')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
-              <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-800 flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-brand-text transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
                 <i data-lucide="phone-call" class="w-5 h-5"></i>
               </div>
               <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa4Title">Contact</h3>
@@ -382,7 +406,35 @@
         </div>
       </section>
 
-      <!-- ==================== 5. CONTACT SECTION ==================== -->
+      <!-- ==================== 5. HOTELS SECTION ==================== -->
+      <section id="hotel" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secHotelTag">DELEGATE ACCOMMODATIONS</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secHotelTitle">Delegate Hotels & GPS Navigation</h2>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secHotelDesc">Select a hotel below to copy the hotel name for drivers or open Google Maps GPS directly.</p>
+        </div>
+
+        <!-- Hotel Search Bar -->
+        <div class="bg-brand-bg p-4 rounded-2xl mb-6">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="hotelSearch" 
+              oninput="renderHotels()"
+              placeholder="Search hotel name or Sukhumvit / Surawong..." 
+              class="w-full pl-10 pr-9 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
+            />
+          </div>
+        </div>
+
+        <!-- Hotel Cards Grid -->
+        <div id="hotelGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 6. CONTACT SECTION ==================== -->
       <section id="contact" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/70 shadow-2xs">
         <div class="mb-6">
           <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secContactTag">COMMAND & SUPPORT</span>
@@ -390,26 +442,28 @@
           <p class="text-sm text-slate-500 mt-1" data-i18n="secContactDesc">Direct phone numbers and radio channels for zone Keymen and coordinators.</p>
         </div>
 
-        <!-- Contact Cards Grid -->
-        <div id="contactGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Keyman Cards Grid -->
+        <div id="contactGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <!-- Rendered by JS -->
         </div>
 
-        <!-- Runner Overseer Bar -->
-        <div class="mt-6 p-5 rounded-2xl bg-brand-light border border-brand-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <!-- Runner Overseer Card -->
+        <div class="bg-brand-light/70 border border-brand-primary/25 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center shrink-0">
-              <i data-lucide="user-check" class="w-5 h-5"></i>
+            <div class="w-11 h-11 rounded-xl bg-brand-primary text-white flex items-center justify-center shrink-0 shadow-2xs">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary" data-i18n="overseerRole">Runner Overseer</span>
-              <h3 class="font-bold text-base text-brand-text mt-0.5" data-i18n="overseerName">Amphanan, Dittaporn (ดิฐษพร อัมพนันท์)</h3>
+              <div class="text-xs font-bold uppercase tracking-wider text-brand-primary" data-i18n="overseerRole">Runner Overseer</div>
+              <div class="text-base font-bold text-brand-text mt-0.5" data-i18n="overseerName">Amphanan, Dittaporn (ดิฐษพร อัมพนันท์)</div>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+
+          <div class="flex items-center gap-2 self-end sm:self-center">
             <button 
+              type="button"
               onclick="copyPhone('084-820-5696')" 
-              class="p-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 transition-colors cursor-pointer" 
+              class="p-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
               title="Copy"
             >
               <i data-lucide="copy" class="w-4 h-4"></i>
@@ -452,11 +506,13 @@
         menuSchedule: 'Duty Schedule',
         menuFaq: 'FAQ',
         menuVenue: 'Venue Guide',
+        menuHotel: 'Hotels',
         menuContact: 'Contact',
         shortMenuHome: 'Home',
         shortMenuSchedule: 'Schedule',
         shortMenuFaq: 'FAQ',
         shortMenuVenue: 'Venue',
+        shortMenuHotel: 'Hotel',
         shortMenuContact: 'Contact',
         heroEyebrow: 'BANGKOK • SUVARNABHUMI (BKK)',
         heroTitle: 'Runner',
@@ -471,6 +527,8 @@
         qa3Desc: 'Terminal floors (B to 4), services & facilities.',
         qa4Title: 'Contact',
         qa4Desc: 'Supervisors & Keyman phone numbers.',
+        qa5Title: 'Hotels',
+        qa5Desc: 'Delegate hotels list & Google Maps GPS links.',
         secScheduleTag: 'RUNNER ROSTER • 2–17 DEC 2026',
         secScheduleTitle: 'Duty Schedule (58 Shifts)',
         secScheduleDesc: 'Search your name to view your assigned date, shift time, Keymen, and fellow teammates.',
@@ -489,6 +547,13 @@
         secVenueTag: 'TERMINAL DIRECTORY',
         secVenueTitle: 'Venue Guide',
         secVenueDesc: 'Explore facilities, gates, and Runner meeting points across all 5 floors (Floor B to Floor 4).',
+        secHotelTag: 'DELEGATE ACCOMMODATIONS',
+        secHotelTitle: 'Delegate Hotels & GPS Navigation',
+        secHotelDesc: 'Tap Open GPS to launch Google Maps directly or copy the hotel name to show the driver.',
+        hotelSearchPlaceholder: 'Search hotel name or area (e.g. Sukhumvit, Asoke)...',
+        openGpsBtn: 'Open GPS',
+        copyHotelBtn: 'Copy Name',
+        copiedHotelToast: 'Hotel name copied',
         secContactTag: 'COMMAND & SUPPORT',
         secContactTitle: 'Supervisors & Keyman Contacts',
         secContactDesc: 'Direct phone numbers and radio channels for zone Keymen and coordinators.',
@@ -506,11 +571,13 @@
         menuSchedule: 'ตารางปฏิบัติงาน',
         menuFaq: 'คำถามที่พบบ่อย',
         menuVenue: 'ข้อมูลแต่ละชั้น',
+        menuHotel: 'รายชื่อโรงแรม',
         menuContact: 'ติดต่อผู้ดูแล',
         shortMenuHome: 'หน้าแรก',
         shortMenuSchedule: 'ตารางงาน',
         shortMenuFaq: 'คำถาม',
         shortMenuVenue: 'แต่ละชั้น',
+        shortMenuHotel: 'โรงแรม',
         shortMenuContact: 'ติดต่อ',
         heroEyebrow: 'กรุงเทพฯ • ท่าอากาศยานสุวรรณภูมิ (BKK)',
         heroTitle: 'Runner',
@@ -525,6 +592,8 @@
         qa3Desc: 'ข้อมูลจุดบริการและสิ่งอำนวยความสะดวกทั้ง 5 ชั้น',
         qa4Title: 'Contact',
         qa4Desc: 'รายชื่อและเบอร์โทรติดต่อผู้ดูแลและ Keyman',
+        qa5Title: 'Hotels',
+        qa5Desc: 'รายชื่อโรงแรมของ Delegate และลิงก์เปิด GPS',
         secScheduleTag: 'ตารางเวรปฏิบัติงาน RUNNER • 2–17 ธ.ค. 2026',
         secScheduleTitle: 'Duty Schedule (ตารางการทำงาน 58 กะ)',
         secScheduleDesc: 'พิมพ์ชื่อเพื่อค้นหาวัน เวลาเข้างาน Keyman และทีมอาสาสมัครที่ปฏิบัติงานร่วมกัน',
@@ -543,6 +612,13 @@
         secVenueTag: 'แผนผังอาคารผู้โดยสาร',
         secVenueTitle: 'Venue Guide (ข้อมูลแต่ละชั้น)',
         secVenueDesc: 'เลือกดูข้อมูลจุดบริการ ประตูทางออก และสิ่งอำนวยความสะดวกตั้งแต่ชั้น B ถึง ชั้น 4',
+        secHotelTag: 'ที่พักผู้แทน (DELEGATE HOTELS)',
+        secHotelTitle: 'รายชื่อโรงแรมและนำทาง GPS',
+        secHotelDesc: 'กดปุ่มเปิด GPS เพื่อนำทางผ่าน Google Maps หรือคัดลอกชื่อโรงแรมให้คนขับรถ/เรียกรถ',
+        hotelSearchPlaceholder: 'ค้นหาชื่อโรงแรม หรือย่าน เช่น สุขุมวิท, อโศก, สุรวงศ์...',
+        openGpsBtn: 'เปิด GPS',
+        copyHotelBtn: 'คัดลอกชื่อ',
+        copiedHotelToast: 'คัดลอกชื่อโรงแรมแล้ว',
         secContactTag: 'ศูนย์ประสานงาน',
         secContactTitle: 'รายชื่อและเบอร์ติดต่อผู้ดูแล & Keyman',
         secContactDesc: 'ช่องทางติดต่อผู้ดูแลประจำโซนและผู้ประสานงานหลักเมื่อต้องการความช่วยเหลือหน้างาน',
@@ -678,8 +754,18 @@
           },
           {
             q: {
-              th: '4. สำหรับอาสาสมัครที่จะปฏิบัติหน้าที่วันที่ 14–15 ธ.ค. เพื่อส่ง Delegate เดินทางกลับ จะมีคำแนะนำเพิ่มเติมด้วยหรือไม่?',
-              en: '4. I am volunteering on the 14th/15th to help delegates depart. Will there be instructions on this too?'
+              th: '4. ระหว่างการอบรม ฟังภาษาไทยและภาษาอังกฤษเข้าใจไม่หมด หลังจากนี้จะมีคำอธิบายเป็นลายลักษณ์อักษรไหม?',
+              en: '4. During the training, I could not catch everything in Thai and English. Will there be written instructions provided afterward?'
+            },
+            a: {
+              th: 'มีครับ หลังจากจบการประชุมนี้ จะส่งข้อมูลเพื่อให้พี่น้องกลับไปทบทวนได้ด้วยตัวเองก่อนที่จะเริ่มทำงานจริง',
+              en: 'Yes. After this meeting, written guidelines will be sent out so brothers and sisters can review them on their own before starting their shifts.'
+            }
+          },
+          {
+            q: {
+              th: '5. สำหรับอาสาสมัครที่จะปฏิบัติหน้าที่วันที่ 14–15 ธ.ค. เพื่อส่ง Delegate เดินทางกลับ จะมีคำแนะนำเพิ่มเติมด้วยหรือไม่?',
+              en: '5. I am volunteering on the 14th/15th to help delegates depart. Will there be instructions on this too?'
             },
             a: {
               th: 'จะมีคำแนะนำสำหรับอาสาสมัครที่จะส่ง Delegate เพื่อเดินทางกลับ โดยจะแจ้งรายละเอียดให้ทราบอีกครั้งนะครับ',
@@ -835,7 +921,7 @@
         ]
       }
     ];
-    
+
     // 5. Contacts & Keyman Dataset (Mapped to Runner Schedule Keymen)
     const contactData = [
       {
@@ -890,6 +976,46 @@
       }
     ];
 
+    // 6. Delegate Hotels Dataset
+    const hotelData = [
+      {
+        id: 1,
+        name: 'Ambassador Hotel Bangkok (Sukhumvit 11)',
+        area: { th: 'ซอยสุขุมวิท 11 • วัฒนา', en: 'Sukhumvit Soi 11 • Watthana' },
+        mapUrl: 'https://maps.app.goo.gl/gNRSyLfoneZquh4k9'
+      },
+      {
+        id: 2,
+        name: 'Mövenpick Hotel Sukhumvit 15 Bangkok',
+        area: { th: 'ซอยสุขุมวิท 15 • วัฒนา', en: 'Sukhumvit Soi 15 • Watthana' },
+        mapUrl: 'https://maps.app.goo.gl/QsvzWLMgFZ1hodPo7'
+      },
+      {
+        id: 3,
+        name: 'DoubleTree by Hilton Hotel Sukhumvit Bangkok (The Hotel Bangkok Sukhumvit 26, Affiliated by Meliá)',
+        area: { th: 'ซอยสุขุมวิท 26 • คลองเตย', en: 'Sukhumvit Soi 26 • Khlong Toei' },
+        mapUrl: 'https://maps.app.goo.gl/EnaaMvDcSBAciZwq8'
+      },
+      {
+        id: 4,
+        name: 'Hilton Sukhumvit Bangkok (The Kasem House Bangkok Hotel, Affiliated by Meliá)',
+        area: { th: 'ซอยสุขุมวิท 24 • คลองเตย', en: 'Sukhumvit Soi 24 • Khlong Toei' },
+        mapUrl: 'https://maps.app.goo.gl/v6VdzuF4uBTc6fV4A'
+      },
+      {
+        id: 5,
+        name: 'Hilton Bangkok Grande Asoke',
+        area: { th: 'สุขุมวิท 21 (อโศก) • วัฒนา', en: 'Sukhumvit 21 (Asoke) • Watthana' },
+        mapUrl: 'https://maps.app.goo.gl/uzhwaZPMnEooTpJF7'
+      },
+      {
+        id: 6,
+        name: 'Montien Hotel Surawong Bangkok',
+        area: { th: 'ถนนสุรวงศ์ • บางรัก', en: 'Surawong Road • Bang Rak' },
+        mapUrl: 'https://maps.app.goo.gl/UDpQnyYSMoyV19Qr5'
+      }
+    ];
+
     // ==================== RENDER & UI LOGIC ====================
 
     function updateLanguageButtons() {
@@ -921,6 +1047,8 @@
         if (dict[key]) el.textContent = dict[key];
       });
       document.getElementById('scheduleSearch').placeholder = dict.searchPlaceholder;
+      const hotelSearchInput = document.getElementById('hotelSearch');
+      if (hotelSearchInput) hotelSearchInput.placeholder = dict.hotelSearchPlaceholder;
       document.documentElement.lang = currentLang;
       updateLanguageButtons();
     }
@@ -931,6 +1059,7 @@
       renderSchedule();
       renderFaq();
       renderVenue();
+      renderHotels();
       renderContacts();
     }
 
@@ -1197,6 +1326,56 @@
       lucide.createIcons();
     }
 
+    function renderHotels() {
+      const grid = document.getElementById('hotelGrid');
+      if (!grid) return;
+      const query = (document.getElementById('hotelSearch')?.value || '').trim().toLowerCase();
+      const dict = i18n[currentLang];
+
+      const filtered = hotelData.filter(h =>
+        h.name.toLowerCase().includes(query) ||
+        h.area.th.toLowerCase().includes(query) ||
+        h.area.en.toLowerCase().includes(query)
+      );
+
+      grid.innerHTML = filtered.map(hotel => `
+        <div class="rounded-2xl p-5 border bg-brand-bg border-slate-200/70 hover:border-brand-primary/40 transition-all flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white text-brand-primary border border-slate-200/80">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                ${hotel.area[currentLang]}
+              </span>
+              <span class="text-xs font-bold text-slate-400">#${hotel.id}</span>
+            </div>
+            <h3 class="text-base font-bold text-brand-text leading-snug">${hotel.name}</h3>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-200/60">
+            <button 
+              type="button"
+              onclick="copyText('${hotel.name.replace(/'/g, "\\'")}', '${dict.copiedHotelToast}')" 
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs transition-colors cursor-pointer"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>${dict.copyHotelBtn}</span>
+            </button>
+            <a 
+              href="${hotel.mapUrl}" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs shadow-2xs transition-colors"
+            >
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+              <span>${dict.openGpsBtn}</span>
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
     function renderContacts() {
       const grid = document.getElementById('contactGrid');
       const dict = i18n[currentLang];
@@ -1250,9 +1429,13 @@
 
     // Copy Phone Helper (with fallback for sandboxed iframes)
     function copyPhone(phone) {
+      copyText(phone, i18n[currentLang].copiedToast);
+    }
+
+    function copyText(value, toastPrefix) {
       const showToast = () => {
         const toast = document.getElementById('toast');
-        document.getElementById('toastMsg').textContent = `${i18n[currentLang].copiedToast} (${phone})`;
+        document.getElementById('toastMsg').textContent = `${toastPrefix} (${value})`;
         toast.classList.remove('hidden');
         toast.classList.add('flex');
         setTimeout(() => {
@@ -1262,9 +1445,9 @@
       };
 
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(phone).then(showToast).catch(() => fallbackCopy(phone, showToast));
+        navigator.clipboard.writeText(value).then(showToast).catch(() => fallbackCopy(value, showToast));
       } else {
-        fallbackCopy(phone, showToast);
+        fallbackCopy(value, showToast);
       }
     }
 
@@ -1288,6 +1471,7 @@
       renderSchedule();
       renderFaq();
       renderVenue();
+      renderHotels();
       renderContacts();
       switchSection('home');
       lucide.createIcons();
