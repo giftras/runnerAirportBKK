@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runner | Suvarnabhumi Airport Volunteer Guide</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Prompt"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#F97316',
+              dark: '#EA580C',
+              light: '#FFF7ED',
+              accent: '#FFD93A',
+              bg: '#FFFBF7',
+              text: '#291509',
+              muted: '#785A46'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      background-color: #FFFBF7;
+      color: #291509;
+    }
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    /* Hide scrollbar for horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+  <!-- ==================== MOBILE & TABLET TOP HEADER ==================== -->
+  <header class="xl:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 h-16 flex items-center justify-between shadow-2xs">
+    <button onclick="switchSection('home')" class="flex items-center gap-3 text-left cursor-pointer">
+      <div class="relative w-9 h-9 rounded-xl bg-brand-primary text-white flex items-center justify-center font-serif font-bold text-lg shadow-xs">
+        R
+        <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-accent text-brand-text flex items-center justify-center shadow-xs border border-white">
+          <i data-lucide="plane" class="w-2.5 h-2.5"></i>
+        </span>
+      </div>
+      <div>
+        <div class="font-bold text-sm text-brand-text leading-tight">Runner</div>
+        <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">BANGKOK • BKK</div>
+      </div>
+    </button>
+
+    <!-- Mobile & Tablet Language Toggle -->
+    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+      <button onclick="setLanguage('en')" id="mob-lang-en" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">EN</button>
+      <button onclick="setLanguage('th')" id="mob-lang-th" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">TH</button>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE & TABLET BOTTOM APP NAVIGATION BAR ==================== -->
+  <nav class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1 sm:px-4 h-[70px] flex items-center justify-around shadow-[0_-4px_20px_-6px_rgba(15,67,117,0.08)]">
+    <button onclick="switchSection('home')" data-section="home" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-brand-primary transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-brand-light transition-colors">
+        <i data-lucide="home" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-bold tracking-tight" data-i18n="shortMenuHome">Home</span>
+    </button>
+
+    <button onclick="switchSection('schedule')" data-section="schedule" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuSchedule">Schedule</span>
+    </button>
+
+    <button onclick="switchSection('faq')" data-section="faq" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="help-circle" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuFaq">FAQ</span>
+    </button>
+
+    <button onclick="switchSection('venue')" data-section="venue" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="building-2" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuVenue">Venue</span>
+    </button>
+
+    <button onclick="switchSection('contact')" data-section="contact" class="bottom-nav-item flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 hover:text-brand-text transition-all cursor-pointer">
+      <div class="nav-pill px-3.5 py-1 rounded-full bg-transparent transition-colors">
+        <i data-lucide="phone-call" class="w-5 h-5"></i>
+      </div>
+      <span class="text-[11px] font-medium tracking-tight" data-i18n="shortMenuContact">Contact</span>
+    </button>
+  </nav>
+
+  <!-- ==================== LEFT FIXED SIDEBAR (DESKTOP ONLY) ==================== -->
+  <aside id="sidebar" class="hidden xl:flex fixed top-0 left-0 bottom-0 z-50 w-64 bg-white border-r border-slate-200/80 flex-col justify-between">
+    
+    <div class="p-6">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between mb-8">
+        <button onclick="switchSection('home')" class="flex items-center gap-3.5 group text-left cursor-pointer">
+          <div class="relative w-11 h-11 rounded-2xl bg-brand-primary text-white flex items-center justify-center font-serif font-bold text-2xl shadow-sm group-hover:bg-brand-dark transition-colors">
+            R
+            <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-brand-accent text-brand-text flex items-center justify-center shadow-sm border-2 border-white">
+              <i data-lucide="plus" class="w-3 h-3 stroke-[3]"></i>
+            </span>
+          </div>
+          <div>
+            <div class="font-bold text-base text-brand-text leading-tight">Runner</div>
+            <div class="text-[11px] font-semibold tracking-widest text-slate-400 uppercase mt-0.5">BANGKOK • BKK</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Menu Group Title -->
+      <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase px-3 mb-3" data-i18n="sidebarGuideLabel">
+        VOLUNTEER GUIDE
+      </div>
+
+      <!-- 5 Navigation Items -->
+      <nav class="space-y-1.5" id="sidebarNav">
+        <button type="button" data-section="home" onclick="switchSection('home')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-light text-brand-primary cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span data-i18n="menuHome">Home</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+        </button>
+
+        <button type="button" data-section="schedule" onclick="switchSection('schedule')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span data-i18n="menuSchedule">Duty Schedule</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="faq" onclick="switchSection('faq')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+            <span data-i18n="menuFaq">FAQ</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="venue" onclick="switchSection('venue')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+            <span data-i18n="menuVenue">Venue Guide</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+
+        <button type="button" data-section="contact" onclick="switchSection('contact')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-text transition-all cursor-pointer">
+          <div class="flex items-center gap-3">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span data-i18n="menuContact">Contact</span>
+          </div>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-brand-primary hidden"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Language Switcher (Matching Reference Style) -->
+    <div class="p-6 border-t border-slate-100">
+      <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-3" data-i18n="languageLabel">
+        LANGUAGE
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="lang-en" onclick="setLanguage('en')" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer">
+          EN
+        </button>
+        <button id="lang-th" onclick="setLanguage('th')" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer">
+          TH
+        </button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="xl:pl-64 pt-16 pb-24 xl:pt-0 xl:pb-10 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-6 lg:py-10">
+
+      <!-- ==================== 1. HOME SECTION ==================== -->
+      <section id="home" class="app-section space-y-8">
+        
+        <!-- Hero Banner Card (Exact Layout Match) -->
+        <div class="bg-white rounded-3xl shadow-xs border border-slate-200/70 overflow-hidden grid grid-cols-1 xl:grid-cols-12">
+          
+          <!-- Left Text Column -->
+          <div class="xl:col-span-6 p-7 sm:p-10 xl:p-12 flex flex-col justify-center">
+            <div class="text-xs font-bold tracking-widest text-brand-primary uppercase mb-3" data-i18n="heroEyebrow">
+              BANGKOK • SUVARNABHUMI (BKK)
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brand-text tracking-tight leading-tight mb-4" data-i18n="heroTitle">
+              Runner
+            </h1>
+            <p class="text-slate-500 text-sm sm:text-base leading-relaxed mb-8 max-w-md" data-i18n="heroDesc">
+              All the essential information for Runner volunteers, in one easy place.
+            </p>
+            <div>
+              <button type="button" onclick="switchSection('schedule')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span data-i18n="heroCtaBtn">Duty schedule</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Welcoming Staff Image Column -->
+          <div class="xl:col-span-6 relative min-h-[260px] sm:min-h-[340px] bg-slate-100">
+            <img 
+              src="https://i.postimg.cc/02Mx5hbv/Gemini-Generated-Image-x3nltjx3nltjx3nl.jpg" 
+              alt="Suvarnabhumi Airport Runner" 
+              onerror="this.onerror=null; this.src='https://placehold.co/900x600/FFF7ED/F97316?text=Suvarnabhumi+Runner';"
+              class="w-full h-full object-cover object-center"
+            />
+            <!-- Subtle gradient blend on left edge for desktop -->
+            <div class="hidden xl:block absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent"></div>
+          </div>
+        </div>
+
+        <!-- Quick Access Section (Matching 4-Column Cards) -->
+        <div>
+          <h2 class="text-lg font-bold text-brand-text mb-4" data-i18n="quickAccessTitle">Quick access</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Card 1: Duty Schedule -->
+            <button type="button" onclick="switchSection('schedule')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa1Title">Duty Schedule</h3>
+              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="qa1Desc">Search your shift time & teammates on duty.</p>
+            </button>
+
+            <!-- Card 2: FAQ -->
+            <button type="button" onclick="switchSection('faq')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-800 flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-brand-text transition-colors">
+                <i data-lucide="help-circle" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa2Title">FAQ</h3>
+              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="qa2Desc">Common passenger questions & airport rules.</p>
+            </button>
+
+            <!-- Card 3: Venue Guide -->
+            <button type="button" onclick="switchSection('venue')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center mb-5 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa3Title">Venue Guide</h3>
+              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="qa3Desc">Terminal floors (B to 4), services & facilities.</p>
+            </button>
+
+            <!-- Card 4: Contact -->
+            <button type="button" onclick="switchSection('contact')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200/70 shadow-2xs hover:shadow-md hover:border-brand-primary/40 transition-all cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-800 flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-brand-text transition-colors">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base text-brand-text mb-1" data-i18n="qa4Title">Contact</h3>
+              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="qa4Desc">Supervisors & Keyman phone numbers.</p>
+            </button>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. DUTY SCHEDULE SECTION ==================== -->
+      <section id="schedule" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secScheduleTag">VOLUNTEER ROSTER</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secScheduleTitle">Duty Schedule</h2>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secScheduleDesc">Search your name to view your assigned shift, counter post, and fellow teammates.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="bg-brand-bg p-4 rounded-2xl mb-6">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="scheduleSearch" 
+              oninput="renderSchedule()"
+              placeholder="Search volunteer or Keyman name e.g. Aikawa, Amphanan, Park..." 
+              class="w-full pl-10 pr-9 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
+            />
+            <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Initial Prompt State (Before Searching) -->
+        <div id="scheduleInitial" class="text-center py-12 bg-brand-bg rounded-2xl border border-dashed border-slate-300">
+          <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-primary flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="search" class="w-6 h-6"></i>
+          </div>
+          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">ค้นหารายชื่ออาสาสมัคร</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม</p>
+        </div>
+
+        <!-- Schedule Cards Grid -->
+        <div id="scheduleGrid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="scheduleEmpty" class="hidden text-center py-10 bg-brand-bg rounded-2xl border border-dashed border-slate-300">
+          <i data-lucide="user-x" class="w-9 h-9 text-slate-400 mx-auto mb-2"></i>
+          <p class="font-bold text-sm text-brand-text" data-i18n="noResultTitle">No matching volunteer found</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="noResultSub">Try checking the spelling or search with another name.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 3. FAQ SECTION ==================== -->
+      <section id="faq" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secFaqTag">KNOWLEDGE BASE</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secFaqTitle">Frequently Asked Questions (FAQ)</h2>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secFaqDesc">Quick answers for common passenger inquiries and volunteer guidelines.</p>
+        </div>
+
+        <div id="faqContainer" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 4. VENUE GUIDE SECTION ==================== -->
+      <section id="venue" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secVenueTag">TERMINAL DIRECTORY</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secVenueTitle">Venue Guide</h2>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secVenueDesc">Explore facilities, gates, and Information Counters across all 5 floors (Floor B to Floor 4).</p>
+        </div>
+
+        <!-- Floor Tabs -->
+        <div class="flex overflow-x-auto pb-2 mb-6 gap-2 no-scrollbar" id="floorTabs">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Floor Details Card -->
+        <div id="floorDetailCard" class="bg-brand-bg rounded-2xl p-6 border border-slate-200/60">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 5. CONTACT SECTION ==================== -->
+      <section id="contact" class="app-section hidden bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/70 shadow-2xs">
+        <div class="mb-6">
+          <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secContactTag">COMMAND & SUPPORT</span>
+          <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secContactTitle">Supervisors & Keyman Contacts</h2>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secContactDesc">Direct phone numbers and radio channels for zone Keymen and coordinators.</p>
+        </div>
+
+        <!-- Contact Cards Grid -->
+        <div id="contactGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Runner Overseer Bar -->
+        <div class="mt-6 p-5 rounded-2xl bg-brand-light border border-brand-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center shrink-0">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary" data-i18n="overseerRole">Runner Overseer</span>
+              <h3 class="font-bold text-base text-brand-text mt-0.5" data-i18n="overseerName">Amphanan, Dittaporn (ดิฐษพร อัมพนันท์)</h3>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button 
+              onclick="copyPhone('084-820-5696')" 
+              class="p-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 transition-colors cursor-pointer" 
+              title="Copy"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+            <a href="tel:0848205696" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs sm:text-sm transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>084-820-5696</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-xs text-slate-400 mt-10 pb-2">
+        <p data-i18n="footerNote">Runner Volunteer Guide • Suvarnabhumi Airport (BKK)</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 xl:bottom-5 right-5 z-50 hidden items-center gap-2 bg-brand-text text-white px-4 py-3 rounded-xl shadow-lg text-xs font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Default language set to English ('en') to match the clean visual reference, toggleable to Thai ('th') anytime
+    let currentLang = 'en';
+    let currentFloorId = 'F4';
+    let currentSectionId = 'home';
+
+    // 1. Translations Dictionary
+    const i18n = {
+      en: {
+        sidebarGuideLabel: 'VOLUNTEER GUIDE',
+        languageLabel: 'LANGUAGE',
+        menuHome: 'Home',
+        menuSchedule: 'Duty Schedule',
+        menuFaq: 'FAQ',
+        menuVenue: 'Venue Guide',
+        menuContact: 'Contact',
+        shortMenuHome: 'Home',
+        shortMenuSchedule: 'Schedule',
+        shortMenuFaq: 'FAQ',
+        shortMenuVenue: 'Venue',
+        shortMenuContact: 'Contact',
+        heroEyebrow: 'BANGKOK • SUVARNABHUMI (BKK)',
+        heroTitle: 'Runner',
+        heroDesc: 'All the essential information for Runner volunteers, in one easy place.',
+        heroCtaBtn: 'Duty schedule',
+        quickAccessTitle: 'Quick access',
+        qa1Title: 'Duty Schedule',
+        qa1Desc: 'Search your shift time & teammates on duty.',
+        qa2Title: 'FAQ',
+        qa2Desc: 'Common passenger questions & airport rules.',
+        qa3Title: 'Venue Guide',
+        qa3Desc: 'Terminal floors (B to 4), services & facilities.',
+        qa4Title: 'Contact',
+        qa4Desc: 'Supervisors & Keyman phone numbers.',
+        secScheduleTag: 'RUNNER ROSTER • 2–17 DEC 2026',
+        secScheduleTitle: 'Duty Schedule (58 Shifts)',
+        secScheduleDesc: 'Search your name to view your assigned date, shift time, Keymen, and fellow teammates.',
+        searchPlaceholder: 'Search volunteer or Keyman e.g. Aikawa, Amphanan, Park...',
+        initialSearchTitle: 'Search Volunteer Name',
+        initialSearchSub: 'Type a volunteer or Keyman name above to view assigned dates, shift times, and teammates.',
+        noResultTitle: 'No matching volunteer found',
+        noResultSub: 'Please check the spelling or try searching with another name.',
+        keymenLabel: 'Keymen on duty:',
+        coworkersLabel: 'Volunteers on duty:',
+        noVolLabel: 'Keyman-only shift (0 volunteers)',
+        postConvLabel: 'Post-convention desk (both teams)',
+        secFaqTag: 'KNOWLEDGE BASE',
+        secFaqTitle: 'Frequently Asked Questions (FAQ)',
+        secFaqDesc: 'Quick answers for common passenger inquiries and volunteer guidelines.',
+        secVenueTag: 'TERMINAL DIRECTORY',
+        secVenueTitle: 'Venue Guide',
+        secVenueDesc: 'Explore facilities, gates, and Runner meeting points across all 5 floors (Floor B to Floor 4).',
+        secContactTag: 'COMMAND & SUPPORT',
+        secContactTitle: 'Supervisors & Keyman Contacts',
+        secContactDesc: 'Direct phone numbers and radio channels for zone Keymen and coordinators.',
+        overseerRole: 'Runner Overseer',
+        overseerName: 'Amphanan, Dittaporn (ดิฐษพร อัมพนันท์)',
+        footerNote: 'Runner Volunteer Guide • Suvarnabhumi Airport (BKK)',
+        callBtn: 'Call',
+        copyBtn: 'Copy',
+        copiedToast: 'Phone number copied'
+      },
+      th: {
+        sidebarGuideLabel: 'คู่มืออาสาสมัคร',
+        languageLabel: 'ภาษา / LANGUAGE',
+        menuHome: 'หน้าแรก (Home)',
+        menuSchedule: 'ตารางปฏิบัติงาน',
+        menuFaq: 'คำถามที่พบบ่อย',
+        menuVenue: 'ข้อมูลแต่ละชั้น',
+        menuContact: 'ติดต่อผู้ดูแล',
+        shortMenuHome: 'หน้าแรก',
+        shortMenuSchedule: 'ตารางงาน',
+        shortMenuFaq: 'คำถาม',
+        shortMenuVenue: 'แต่ละชั้น',
+        shortMenuContact: 'ติดต่อ',
+        heroEyebrow: 'กรุงเทพฯ • ท่าอากาศยานสุวรรณภูมิ (BKK)',
+        heroTitle: 'Runner',
+        heroDesc: 'รวมข้อมูลสำคัญทั้งหมดสำหรับอาสาสมัครแผนก Runner ไว้ในที่เดียว ใช้งานง่าย รวดเร็ว',
+        heroCtaBtn: 'ดูตารางปฏิบัติงาน',
+        quickAccessTitle: 'ทางลัดเข้าสู่เมนู (Quick access)',
+        qa1Title: 'Duty Schedule',
+        qa1Desc: 'ค้นหาชื่อ กะเวลาเข้างาน และเพื่อนร่วมทีม',
+        qa2Title: 'FAQ',
+        qa2Desc: 'รวมคำถามที่พบบ่อยและแนวทางการดูแลผู้แทน',
+        qa3Title: 'Venue Guide',
+        qa3Desc: 'ข้อมูลจุดบริการและสิ่งอำนวยความสะดวกทั้ง 5 ชั้น',
+        qa4Title: 'Contact',
+        qa4Desc: 'รายชื่อและเบอร์โทรติดต่อผู้ดูแลและ Keyman',
+        secScheduleTag: 'ตารางเวรปฏิบัติงาน RUNNER • 2–17 ธ.ค. 2026',
+        secScheduleTitle: 'Duty Schedule (ตารางการทำงาน 58 กะ)',
+        secScheduleDesc: 'พิมพ์ชื่อเพื่อค้นหาวัน เวลาเข้างาน Keyman และทีมอาสาสมัครที่ปฏิบัติงานร่วมกัน',
+        searchPlaceholder: 'ค้นหารายชื่ออาสาสมัคร หรือ Keyman เช่น Aikawa, อัมพนันท์, Park...',
+        initialSearchTitle: 'ค้นหารายชื่ออาสาสมัคร',
+        initialSearchSub: 'พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม',
+        noResultTitle: 'ไม่พบรายชื่ออาสาสมัครที่ค้นหา',
+        noResultSub: 'กรุณาตรวจสอบตัวสะกด หรือลองค้นหาด้วยชื่ออื่น',
+        keymenLabel: 'Keyman ประจำกะ:',
+        coworkersLabel: 'อาสาสมัครที่ปฏิบัติงานร่วมกัน:',
+        noVolLabel: 'กะเฉพาะ Keyman (ไม่มีอาสาสมัครเพิ่มเติม)',
+        postConvLabel: 'Post-convention desk (both teams)',
+        secFaqTag: 'คลังข้อมูลตอบคำถาม',
+        secFaqTitle: 'คำถามที่พบบ่อย (FAQ)',
+        secFaqDesc: 'แนวทางการดูแลผู้แทน กฎระเบียบการปฏิบัติงาน และข้อมูลบริการในสนามบิน',
+        secVenueTag: 'แผนผังอาคารผู้โดยสาร',
+        secVenueTitle: 'Venue Guide (ข้อมูลแต่ละชั้น)',
+        secVenueDesc: 'เลือกดูข้อมูลจุดบริการ ประตูทางออก และสิ่งอำนวยความสะดวกตั้งแต่ชั้น B ถึง ชั้น 4',
+        secContactTag: 'ศูนย์ประสานงาน',
+        secContactTitle: 'รายชื่อและเบอร์ติดต่อผู้ดูแล & Keyman',
+        secContactDesc: 'ช่องทางติดต่อผู้ดูแลประจำโซนและผู้ประสานงานหลักเมื่อต้องการความช่วยเหลือหน้างาน',
+        overseerRole: 'Runner Overseer (ผู้ดูแลแผนก)',
+        overseerName: 'Amphanan, Dittaporn (ดิฐษพร อัมพนันท์)',
+        footerNote: 'คู่มืออาสาสมัครแผนก Runner • ท่าอากาศยานสุวรรณภูมิ (BKK)',
+        callBtn: 'โทรออก',
+        copyBtn: 'คัดลอก',
+        copiedToast: 'คัดลอกเบอร์โทรศัพท์แล้ว'
+      }
+    };
+
+    // 2. Real Runners Duty Schedule Dataset (58 Shifts from runner.pdf)
+    const dutyData = [
+      // Wed 2 Dec 2026
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)'], volunteers: [] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)'], volunteers: [] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Phillips, Micah', 'Mint (keyman)'], volunteers: [] },
+      { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Khaengraeng, Ekkachai (แข็งแรง, เอกชัย)', 'Khaengraeng, Thiwawan (แข็งแรง, ทิวาวัลย์)'], volunteers: ['Chang, YiShu (張,怡淑)', 'Khangrang, Tiwawan *', 'Kongkeson, Pawornprat (โก่งเกษร, ปวรปรัชญ์) *', 'Rujanavanichakorn, Lawana (รุจนวณิชชากร, ลวนา) *', 'Shtoiko, Veronika'] },
+
+      // Thu 3 Dec 2026
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Opoku, Michael', 'Opoku, Melissa'], volunteers: [] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Phillips, Micah', 'Mint (keyman)'], volunteers: ['Kellogg, Taylon', 'Phillips, Sirikhwan'] },
+      { dateCode: '3 Dec', dateLabel: 'Thu 3 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Muñoz Asencio, Mauricio', 'Ana (keyman)'], volunteers: [] },
+
+      // Fri 4 Dec 2026
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Khaengraeng, Ekkachai (แข็งแรง, เอกชัย)', 'Khaengraeng, Thiwawan (แข็งแรง, ทิวาวัลย์)'], volunteers: ['Grant, Niall'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)'], volunteers: ['Popov, Pavlo'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Roos, Mathias', 'Roos, Linnea'], volunteers: ['Shtoiko, Veronika'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Phillips, Micah', 'Mint (keyman)'], volunteers: [] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', time: '17:00-20:00', type: 'regular', keymen: ['Opoku, Michael', 'Opoku, Melissa'], volunteers: ['Fukui, Midori', 'Gomes, Joana', 'Jefferson, Jessalyn', 'Misico, Nalani', 'Rujanavanichakorn, Lawana (รุจนวณิชชากร, ลวนา) *', 'Shimamura, Yoko', 'Shtoiko, Veronika'] },
+      { dateCode: '4 Dec', dateLabel: 'Fri 4 Dec', time: '20:00-23:59', type: 'regular', keymen: [], volunteers: ['Gurbala, Mickaella', 'Jefferson, Jessalyn', 'Kellogg, Taylon', 'Kongkeson, Pawornprat (โก่งเกษร, ปวรปรัชญ์) *', 'Matsumoto, Mai', 'Molina, Emely', 'Quezada Valdebenito, Anacaren *', 'Rimando, Jaykris', 'Sagun, Marjorie Mirasol', 'Saisho, Yuko', 'Shishido, Fumiko'] },
+
+      // Sat 5 Dec 2026
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)'], volunteers: ['Aikawa, Kazumi (相川, 和美)', 'Aikawa, Kenichi', 'Akiyama, Koji', 'Kwon, Ju-eun', 'Shishido, Fumiko'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)'], volunteers: ['Akiyama, Koji', 'Jaisamut, Pornrawee (ใจสมุทร, พรระวี)', 'Popov, Pavlo', 'Yokoyama, Ayano', 'Yokoyama, Takamitsu'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Yoon, Daeyeol', 'Ju, Eunhye'], volunteers: ['Fukui, Midori', 'Jaisamut, Pornrawee (ใจสมุทร, พรระวี)', 'Jiwsawat, Jutharat (จิ๋วสวัสดิ์, จุฑารัฐ)', 'Khangrang, Tiwawan', 'Nokyod, Nopparat (นกยอด, นพรัตน์)', 'Osstifin, Stephanie', 'Plunkett, Arianna', 'Plunkett, Brianna', 'Wakhwe, Dweling'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Muñoz Asencio, Mauricio', 'Ana (keyman)', 'Superioridad, Joycee'], volunteers: ['Advincula, Cyntarah Zandy', 'Chang, YiShu (張,怡淑)', 'James, Christina', 'Khangrang, Tiwawan', 'Matsumoto, Mai', 'Osstifin, Stephanie', 'Plunkett, Arianna', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)', 'Shimamura, Yoko'] },
+      { dateCode: '5 Dec', dateLabel: 'Sat 5 Dec', time: '20:00-23:59', type: 'regular', keymen: ['Korhonen, Matti', 'Korhonen, Tanja'], volunteers: ['Chang, Chang-bong', 'Da Cruz Lopes, Josias', 'Grant, Niall', 'Gurbala, Mickaella', 'Kaeowichian, Wanlop (แก้ววิเชียร, วัลลภ)', 'Klinthit, Alai (กลิ่นทิตย์, อาลัย)', 'Kongkeson, Pawornprat (โก่งเกษร, ปวรปรัชญ์)', 'Kwon, Ju-eun', 'Masumida, Erina', 'Masumida, Tsuguji', 'Molina, Emely', 'Rimando, Jaykris', 'Sagun, Marjorie Mirasol', 'Saisho, Yuko', 'Shtoiko, Veronika'] },
+
+      // Sun 6 Dec 2026
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Park, Hwan woo'], volunteers: ['Aikawa, Kazumi (相川,和美)', 'Aikawa, Kenichi', 'Akiyama, Koji', 'Balangue, Prince Sam', 'Fujita, Mami (藤田, 麻美)', 'Fujita, Shin', 'Jefferson, Jessalyn', 'Jongjoho, Daranat (จงจอหอ, ดารานาถ)', 'Klinthit, Alai (กลิ่นทิตย์, อาลัย)', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Marín Henao, Laura', 'Masuda, Daisuke', 'Masuda, Kazue', 'Masumida, Erina', 'Masumida, Tsuguji', 'Otsuzuki, Koichi', 'Otsuzuki, Natsumi', 'Phobsathan, Alisa (พบสถาน, อลิษา)', 'Popov, Pavlo', 'Prasertsuk, Chaliao (ประเสริฐสุข, เฉลียว)', 'Shin, Kyungsub', 'Yu, Shida'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Muñoz Asencio, Mauricio', 'Ana (keyman)', 'Superioridad, Joycee'], volunteers: ['Akiyama, Koji', 'Aoyagi, Keika', 'Lee, Eun-Seo', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Mukharshev, Aleksandr', 'Otsuzuki, Koichi', 'Otsuzuki, Natsumi', 'Phillips, Sirikhwan', 'Phisitthi, Areeya (ภิสิทธิ์ธี, อารียา)', 'Popov, Pavlo', 'Sagun, Marjorie Mirasol', 'Stavrou, Anastasia', 'Wangart, Thanyaporn', 'Yoshinaga, Fu'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Pongvanich, Ratha (พงษ์วานิช, รฐา)'], volunteers: ['Advincula, Cyntarah Zandy', 'Aoyagi, Keika', 'Fasher, Miela', 'France, Janina', 'Jaisamut, Pornrawee (ใจสมุทร, พรระวี)', 'Jalae, Supawadee (จะแล, สุภาวดี)', 'James, Christina', 'Jo, Hyejin (조, 혜진)', 'Kellogg, Taylon', 'Lee, Soo-a', 'Masubuchi, Tomomi', 'Misico, Nalani', 'Osstifin, Stephanie', 'Park, Yeoeun (박, 여은)', 'Paz Rivadeneira, Robert', 'Phisitthi, Areeya (ภิสิทธิ์ธี, อารียา)', 'Phoo, Nang', 'Plastinina, Iulia (პლასტინინა, იულია)', 'Plunkett, Arianna', 'Plunkett, Brianna', 'Quezada Valdebenito, Anacaren', 'Rimando, Jaykris', 'Rohlik, Hailey', 'Shin, Kyungsub', 'Shishido, Fumiko', 'Stavrou, Anastasia', 'Wangart, Thanyaporn', 'Warakitnukul, Harin (วรากิจนุกูล, หรินทร์)', 'Yiamyutthakan, Wijittra (เยี่ยมยุทธการ, วิจิตรา)', 'Yoshinaga, Fu', 'Yuim, Kornwika (อยู่อิ่ม, กรวิกา)', 'del Prado, Jade'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Park, Hwan woo'], volunteers: ['Advincula, Cyntarah Zandy', 'Chang, YiShu (張,怡淑)', 'Fukui, Midori', 'Jaisamut, Pornrawee (ใจสมุทร, พรระวี)', 'Jalae, Supawadee (จะแล, สุภาวดี)', 'Jiwsawat, Jutharat (จิ๋วสวัสดิ์, จุฑารัฐ)', 'Jo, Hyejin (조, 혜진)', 'Kellogg, Taylon', 'Khiansiri, Sangwan (เขียนศิริ, สังวาล)', 'Kikuchi, Yumi', 'Kongkaew, Nannika (กองแก้ว, นันนิกา)', 'Masubuchi, Tomomi', 'McTackett, Abigail', 'Osstifin, Stephanie', 'Phoo, Nang', 'Plunkett, Arianna', 'Rujanavanichakorn, Lawana (รุจนวณิชชากร, ลวนา)', 'Sagun, Marjorie Mirasol', 'Sangchan, Surangkhana (แสงจันทร์, สุรางคนา)', 'Shtoiko, Veronika', 'Sugawara, Sachi (菅原, 幸)', 'Takagi, Junko', 'Takagi, Masato', 'Visetsuk, Kittipong (วิเศษสุข, กิตติพงษ์)', 'Wakhwe, Dweling', 'Warakitnukul, Harin (วรากิจนุกูล, หรินทร์)', 'Yiamyutthakan, Wijittra (เยี่ยมยุทธการ, วิจิตรา)', 'Yu, Shida', 'Yuim, Kornwika (อยู่อิ่ม, กรวิกา)', 'Zielinski, Summer'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', time: '17:00-20:00', type: 'regular', keymen: ['Yoon, Daeyeol', 'Ju, Eunhye'], volunteers: ['Fukui, Midori', 'Gomes, Joana', 'Jongjoho, Daranat (จงจอหอ, ดารานาถ)', 'Khiansiri, Sangwan (เขียนศิริ, สังวาล)', 'Marín Henao, Laura', 'McTackett, Abigail', 'Nokyod, Nopparat (นกยอด, นพรัตน์)', 'Phamonphon, Ueangthip (ภมรพล, เอื้องทิพญ์)', 'Plunkett, Brianna', 'Saisho, Yuko', 'Sangchan, Surangkhana (แสงจันทร์, สุรางคนา)', 'Shtoiko, Veronika', 'Sillanpää, Satine', 'Son, Eun-sun', 'Sugawara, Sachi (菅原, 幸)', 'Zielinski, Summer'] },
+      { dateCode: '6 Dec', dateLabel: 'Sun 6 Dec', time: '20:00-23:59', type: 'regular', keymen: ['Yoon, Daeyeol', 'Ju, Eunhye'], volunteers: ['Aikawa, Kazumi (相川, 和美)', 'Aikawa, Kenichi', 'Balangue, Prince Sam', 'Chang, Chang-bong', 'Da Cruz Lopes, Josias', 'Fujita, Mami (藤田, 麻美)', 'Fujita, Shin', 'Grant, Niall', 'Jefferson, Jessalyn', 'Klinthit, Alai (กลิ่นทิตย์, อาลัย)', 'Masuda, Daisuke', 'Masuda, Kazue', 'Masumida, Erina', 'Masumida, Tsuguji', 'Matsumoto, Mai', 'Molina, Emely', 'Mukharshev, Aleksandr', 'Nokyod, Nopparat (นกยอด, นพรัตน์)', 'Prasertsuk, Chaliao (ประเสริฐสุข, เฉลียว)', 'Rimando, Jaykris', 'Shin, Kyungsub', 'Shishido, Fumiko', 'Shtoiko, Veronika', 'Sillanpää, Satine'] },
+
+      // Mon 7 Dec 2026
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Ruiz, Abraham David', 'Ruiz, Sara'], volunteers: ['Chantha, Phuwadon', 'Drop, Snow', 'Hoestland, Cato', 'Hoestland, Khanussanan (เฮิร์สลานด์, คณัสนันท์)', 'Thay, Saw', 'Yuim, Kornwika (อยู่อิ่ม, กรวิกา)'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Opoku, Michael', 'Opoku, Melissa'], volunteers: ['Chantha, Phuwadon', 'Drop, Snow', 'Endo, Asako', 'Endo, Yosuke', 'Hoestland, Cato', 'Hoestland, Khanussanan (เฮิร์สลานด์, คณัสนันท์)', 'Kellogg, Taylon', 'Osstifin, Stephanie', 'Otsuzuki, Koichi', 'Otsuzuki, Natsumi', 'Pholsri, Sakchai (พลศรี, ศักดิ์ชัย)', 'Plunkett, Arianna', 'Ponsri, Makiko', 'Shishido, Fumiko', 'Thay, Saw', 'Zielinski, Summer', 'del Prado, Jade'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Muñoz Asencio, Mauricio', 'Ana (keyman)', 'Matsuzaki, Nanae', 'Superioridad, Joycee'], volunteers: ['Bondar, Carmen', 'Bondar, Marie', 'Hudson, Kiara', 'James, Christina', 'Kotcharerg, Rungpailin', 'Lee, Eun-Seo', 'Lee, Soo-a', 'Masubuchi, Tomomi', 'Misico, Nalani', 'Mukharsheva, Valeriia', 'Phatthanasin, Nicha', 'Phisitthi, Areeya (ภิสิทธิ์ธี, อารียา)', 'Pholsri, Sakchai (พลศรี, ศักดิ์ชัย)', 'Plunkett, Arianna', 'Plunkett, Brianna', 'Ponsri, Makiko', 'Raninen, Kewalee', 'Raninen, Niklas', 'Rimando, Jaykris', 'Sagun, Marjorie Mirasol', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)', 'Shtoiko, Veronika', 'Yiamyutthakan, Wijittra (เยี่ยมยุทธการ, วิจิตรา)', 'Yu, Shida'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Roos, Mathias', 'Roos, Linnea'], volunteers: ['Da Cruz Lopes, Josias', 'Fasher, Miela', 'Gomes, Joana', 'Gromova, Natalie', 'Hudson, Kiara', 'Iamdusadeebandit, Kittiporn (เอี่ยมดุษฎีบัณฑิต, กิตติภรณ์)', 'Jo, Hyejin (조, 혜진)', 'Kikuchi, Yumi', 'Kongkaew, Nannika (กองแก้ว, นันนิกา)', 'Kotcharerg, Rungpailin', 'Kotcharerg, Sittipong (คชฤกษ์, สิทธิพงษ์)', 'Lam, Tsz Yin', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)', 'Marín Henao, Laura', 'McTackett, Abigail', 'Misico, Nalani', 'Molina, Emely', 'Naemthong, Yaowalak (เนียมทอง, เยาวลักษณ์)', 'Niamthong, Chukiat (เนียมทอง, ชูเกียรติ)', 'Phamonphon, Ueangthip (ภมรพล, เอื้องทิพญ์)', 'Phatthanasin, Nicha', 'Plastinina, Iulia (პლასტინინა, იულია)', 'Plunkett, Brianna', 'Quezada Valdebenito, Anacaren', 'Sangchan, Surangkhana (แสงจันทร์, สุรางคนา)', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)', 'Shimamura, Yoko', 'Shtoiko, Veronika', 'Songmueang, Pimmana (สองเมือง, พิมพ์มานา)', 'Stavrou, Anastasia', 'Sugawara, Sachi (菅原, 幸)', 'Thummarat, Krueawan (ทุมมารัตน์, เครือวรรณ์)', 'Tongliam, Nissarapon (ทองเลี่ยม, นิศราพร)', 'Tongliam, Nopparat (ทองเลี่ยม, นพรัตน์)', 'Yuim, Kornwika (อยู่อิ่ม, กรวิกา)'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', time: '17:00-20:00', type: 'regular', keymen: ['Phillips, Micah', 'Mint (keyman)'], volunteers: ['Aoyagi, Keika', 'Jalae, Supawadee (จะแล, สุภาวดี)', 'Jongjoho, Daranat (จงจอหอ, ดารานาถ)', 'Kikuchi, Yumi', 'Lee, Eun-Seo', 'Masuda, Daisuke', 'Okuda, Yuki (奥田,有希)', 'Park, Yeoeun (박, 여은)', 'Phillips, Sirikhwan', 'Sillanpää, Satine', 'Songmueang, Pimmana (สองเมือง, พิมพ์มานา)', 'Sueyoshi, Madoka', 'Thummarat, Krueawan (ทุมมารัตน์, เครือวรรณ์)', 'Warakitnukul, Harin (วรากิจนุกูล, หรินทร์)', 'Yoshinaga, Fu', 'Zielinski, Summer'] },
+      { dateCode: '7 Dec', dateLabel: 'Mon 7 Dec', time: '20:00-23:59', type: 'regular', keymen: ['Park, Hwan woo'], volunteers: ['Endo, Asako', 'Endo, Yosuke', 'Fujita, Mami (藤田,麻美)', 'Fujita, Shin', 'Gurbala, Mickaella', 'Lee, Soo-a', 'Mukharshev, Aleksandr', 'Mukharsheva, Valeriia', 'Osstifin, Stephanie', 'Shin, Kyungsub', 'Shtoiko, Veronika', 'Yamamoto, Hiroaki', 'Yamamoto, Mizuki', 'Yu, Shida'] },
+
+      // Tue 8 Dec 2026
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Yoon, Daeyeol', 'Ju, Eunhye'], volunteers: [] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Korhonen, Matti', 'Korhonen, Tanja'], volunteers: ['Drop, Snow', 'Hoestland, Cato', 'Hoestland, Khanussanan (เฮิร์สลานด์, คณัสนันท์)', 'Kaeowichian, Wanlop (แก้ววิเชียร, วัลลภ)', 'Kellogg, Taylon', 'Masuda, Daisuke', 'Masuda, Kazue', 'Minamidate, Kazuyuki', 'Minamidate, Shisa', 'Thay, Saw'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Seol, Jae-ho'], volunteers: ['Boonananchai, Nicha (บุณอนันต์ไชย, ณิชา)', 'Fasher, Miela', 'France, Janina', 'Marín Henao, Laura', 'Minamidate, Kazuyuki', 'Minamidate, Shisa', 'Paz Rivadeneira, Robert', 'Phamonphon, Ueangthip (ภมรพล, เอื้องทิพญ์)', 'Rohlik, Hailey', 'Srimuang, Nattida (ศรีเมือง, ณัฐิดา)', 'Sueyoshi, Madoka', 'Thummarat, Krueawan (ทุมมารัตน์, เครือวรรณ์)', 'Wakhwe, Dweling', 'del Prado, Jade'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', time: '12:00-17:00', type: 'regular', keymen: ['Seol, Jae-ho'], volunteers: ['Boonananchai, Nicha (บุณอนันต์ไชย, ณิชา)', 'Gromova, Natalie', 'Gurbala, Mickaella', 'Hudson, Kiara', 'Iamdusadeebandit, Kittiporn (เอี่ยมดุษฎีบัณฑิต, กิตติภรณ์)', 'Jefferson, Jessalyn', 'Okuda, Yuki (奥田, 有希)', 'Osstifin, Stephanie', 'Shtoiko, Veronika', 'Sueyoshi, Madoka', 'Sunanthanam, Khammorn (สุนันทะนาม, คำมอญ)', 'Visetsuk, Kittipong (วิเศษสุข, กิตติพงษ์)', 'Yu, Shida'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', time: '17:00-20:00', type: 'regular', keymen: ['Matsuzaki, Nanae'], volunteers: ['Keereerak, Wandee (คีรีรักษ์, วันดี)', 'Okuda, Yuki (奥田, 有希)', 'Park, Yeoeun (박, 여은)', 'Phakdee, Wanlapa (ภักดี, วัลภา)', 'Shishido, Fumiko', 'Sunanthanam, Khammorn (สุนันทะนาม, คำมอญ)'] },
+      { dateCode: '8 Dec', dateLabel: 'Tue 8 Dec', time: '20:00-23:59', type: 'regular', keymen: ['Roos, Mathias', 'Roos, Linnea'], volunteers: ['Chang, Chang-bong', 'Kaeowichian, Wanlop (แก้ววิเชียร, วัลลภ)', 'Shtoiko, Veronika', 'Son, Eun-sun'] },
+
+      // Wed 9 Dec 2026
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Ruiz, Abraham David', 'Ruiz, Sara'], volunteers: [] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', time: '04:00-08:00', type: 'regular', keymen: ['Korhonen, Matti', 'Korhonen, Tanja'], volunteers: ['Endo, Asako', 'Endo, Yosuke', 'Lee, Eun-Seo', 'Yamamoto, Hiroaki', 'Yamamoto, Mizuki'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', time: '08:00-12:00', type: 'regular', keymen: ['Opoku, Michael', 'Opoku, Melissa'], volunteers: [] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', time: '12:00-17:00', type: 'regular', keymen: [], volunteers: ['Darawan, Pitpailin (ดาราวรรณ, พิศไพลิน)', 'Phakdee, Wanlapa (ภักดี, วัลภา)', 'Srimuang, Nattida (ศรีเมือง, ณัฐิดา)', 'Suchaichit, Kanyanat (สุไชยชิต, กัญญาณัฐ)', 'Takagi, Junko', 'Takagi, Masato', 'Thummarat, Krueawan (ทุมมารัตน์, เครือวรรณ์)', 'Wangart, Thanyaporn'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', time: '17:00-20:00', type: 'regular', keymen: ['Seol, Jae-ho'], volunteers: ['Cho, Ah-jin', 'Darawan, Pitpailin (ดาราวรรณ, พิศไพลิน)', 'Gomes, Joana', 'Jongjoho, Daranat (จงจอหอ, ดารานาถ)', 'Masuda, Kazue', 'Phakdee, Wanlapa (ภักดี, วัลภา)', 'Songmueang, Pimmana (สองเมือง, พิมพ์มานา)', 'Srimuang, Nattida (ศรีเมือง, ณัฐิดา)'] },
+      { dateCode: '9 Dec', dateLabel: 'Wed 9 Dec', time: '20:00-23:59', type: 'regular', keymen: ['Seol, Jae-ho'], volunteers: ['Sagun, Marjorie Mirasol'] },
+
+      // Mon 14 Dec 2026 (Post-convention desk)
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', time: '08:00-10:00', type: 'post', keymen: [], volunteers: ['France, Janina', 'Motykhlyayeva, Olga'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', time: '10:00-12:00', type: 'post', keymen: [], volunteers: ['Syvertsen, Rachael', 'van Huysteen, Kirsty'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', time: '12:00-14:00', type: 'post', keymen: [], volunteers: ['Iamdusadeebandit, Kittiporn (เอี่ยมดุษฎีบัณฑิต, กิตติภรณ์)', 'Opitz, Doreen'] },
+      { dateCode: '14 Dec', dateLabel: 'Mon 14 Dec', time: '14:00-16:00', type: 'post', keymen: [], volunteers: ['Ando, Emiko', 'Liddell, Lisa'] },
+
+      // Tue 15 Dec 2026 (Post-convention desk)
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', time: '08:00-10:00', type: 'post', keymen: [], volunteers: ['Misico, Nalani', 'Plunkett, Brianna'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', time: '10:00-12:00', type: 'post', keymen: [], volunteers: ['Liddell, Lisa', 'Opitz, Doreen'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', time: '12:00-14:00', type: 'post', keymen: [], volunteers: ['Keskinen, Pinja', 'Maneesaeng, Anchalee (มณีแสง, อัญชลี)'] },
+      { dateCode: '15 Dec', dateLabel: 'Tue 15 Dec', time: '14:00-16:00', type: 'post', keymen: [], volunteers: ['Fasher, Miela', 'Jefferson, Jessalyn'] },
+
+      // Wed 16 Dec 2026 (Post-convention desk)
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', time: '08:00-10:00', type: 'post', keymen: [], volunteers: ['Fasher, Miela', 'Padra, Maïmouna'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', time: '10:00-12:00', type: 'post', keymen: [], volunteers: ['Brilouet, Isabelle', 'McTackett, Abigail'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', time: '12:00-14:00', type: 'post', keymen: [], volunteers: ['Ito, Chie (อิโตะ, ชิเอะ)', 'Shimamura, Yoko'] },
+      { dateCode: '16 Dec', dateLabel: 'Wed 16 Dec', time: '14:00-16:00', type: 'post', keymen: [], volunteers: ['Ando, Emiko', 'Sanguanmoo, Kanyawee (สงวนหมู่, กัญญาวีร์)'] },
+
+      // Thu 17 Dec 2026 (Post-convention desk)
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', time: '08:00-10:00', type: 'post', keymen: [], volunteers: ['Brilouet, Isabelle', 'Saemue, Ahmi (แซ่หมื่อ, น.ส. อาหมี่)'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', time: '10:00-12:00', type: 'post', keymen: [], volunteers: ['Motykhlyayeva, Olga', 'Yuim, Kornwika (อยู่อิ่ม, กรวิกา)'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', time: '12:00-14:00', type: 'post', keymen: [], volunteers: ['McTackett, Abigail', 'Wajanaphisut, Saya (วจนะพิสุทธิ์, ศยา)'] },
+      { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', time: '14:00-16:00', type: 'post', keymen: [], volunteers: ['Sangchan, Surangkhana (แสงจันทร์, สุรางคนา)', 'Sylvander, Åsa'] }
+    ];
+
+    // 3. FAQ Dataset (From On-site Training Meeting Q&A, Bilingual TH/EN)
+    const faqData = [
+      {
+        category: { th: 'ขั้นตอนการทำงานและการประสานงาน (Workflow & Coordination)', en: 'Workflow & Coordination' },
+        icon: 'clipboard-list',
+        items: [
+          {
+            q: {
+              th: '1. กรณีที่ Delegates ต้องการแลกเงิน หรือซื้อซิมการ์ด ทาง Information Desk จะแจ้งเพิ่มเติมให้ Runner อย่างไร หรือ Delegates จะแจ้งเอง?',
+              en: '1. If Delegates need to exchange currency or buy a SIM card, how will the Information Desk notify the Runner before we escort them, or will the Delegates tell us themselves?'
+            },
+            a: {
+              th: 'Information Desk จะเขียนความต้องการอื่นๆ ลงมาในแบบฟอร์ม ที่ช่อง “อื่นๆ.....”',
+              en: 'The Information Desk will write those additional needs down on the form under the "Other....." section.'
+            }
+          },
+          {
+            q: {
+              th: '2. มีการแบ่งประเภท Runner ที่จะไปส่ง Delegate หรือไม่ (เช่น Van, Grab, Taxi) หรือ Runner ทุกคนต้องรู้ทั้ง 3 ประเภท?',
+              en: '2. Are Runners divided by transport type (Van, Grab, Taxi), or does every Runner need to know all three?'
+            },
+            a: {
+              th: 'เราไม่ได้แยกประเภทครับ ดังนั้นขอพี่น้องทุกคนทำความเข้าใจวิธีการเดินทางไปทั้ง 3 ประเภทครับ',
+              en: 'We do not divide Runners by transport type. Therefore, all brothers and sisters are asked to familiarize themselves with all three transportation options (Van, Grab, and Taxi).'
+            }
+          },
+          {
+            q: {
+              th: '3. ข้อกำหนดให้เดินนำหน้า Delegate เพื่อพาไปยังรถ หาก Delegate มีกระเป๋าหลายใบ หรือมีเด็ก/ผู้สูงอายุ Runner สามารถช่วยถือกระเป๋าได้หรือไม่?',
+              en: '3. Since the guideline states to walk ahead of the Delegates to the vehicle, what if they have multiple bags, children, or elderly family members—can a Runner help carry luggage?'
+            },
+            a: {
+              th: 'ขอช่วยเหลือพี่น้องตามความเหมาะสมครับ',
+              en: 'Please assist our brothers and sisters as appropriate for the situation.'
+            }
+          },
+          {
+            q: {
+              th: '4. สำหรับอาสาสมัครที่จะปฏิบัติหน้าที่วันที่ 14–15 ธ.ค. เพื่อส่ง Delegate เดินทางกลับ จะมีคำแนะนำเพิ่มเติมด้วยหรือไม่?',
+              en: '4. I am volunteering on the 14th/15th to help delegates depart. Will there be instructions on this too?'
+            },
+            a: {
+              th: 'จะมีคำแนะนำสำหรับอาสาสมัครที่จะส่ง Delegate เพื่อเดินทางกลับ โดยจะแจ้งรายละเอียดให้ทราบอีกครั้งนะครับ',
+              en: 'Yes, there will be specific instructions for volunteers assisting departing Delegates, and details will be shared at a later time.'
+            }
+          }
+        ]
+      },
+      {
+        category: { th: 'การเรียก Grab และรถแท็กซี่ (Grab & Taxi Procedures)', en: 'Grab & Taxi Procedures' },
+        icon: 'car',
+        items: [
+          {
+            q: {
+              th: '1. หากต้องเรียก Grab ให้กับ Delegate จะใช้โทรศัพท์ส่วนตัวของเรา หรือโทรศัพท์ของ Delegate?',
+              en: '1. If asked to book a Grab for the delegates, will we use our personal phones or the delegates\' phones?'
+            },
+            a: {
+              th: 'เราจะใช้โทรศัพท์ของ Delegate ในการเรียก Grab ครับ',
+              en: 'We will use the Delegate\'s phone to book the Grab.'
+            }
+          },
+          {
+            q: {
+              th: '2. ในการเรียก Grab หากหาคนขับไม่เจอหรือคนขับยกเลิก มีแผนสำรองไหม หรือเรียกจนกว่าจะได้?',
+              en: '2. When booking a Grab, if no driver is found or the driver cancels, is there a backup plan or do we keep booking until we get one?'
+            },
+            a: {
+              th: 'ที่จุดบริการของ Grab จะมีเจ้าหน้าที่ที่คอยให้ความช่วยเหลือ แต่ถ้าคนขับยกเลิก ขอคุยกับ Delegate ว่าอยากเรียกคันใหม่ไหมและจะใช้เวลารอเพิ่ม ถ้าเขาไม่อยากรอ อาจจะแนะนำให้ขึ้น Taxi แทน',
+              en: 'There are Grab staff at the pickup point to assist. If a driver cancels, ask the Delegate if they would like to rebook (noting the extra wait time); if they prefer not to wait, you can recommend taking a Taxi instead.'
+            }
+          },
+          {
+            q: {
+              th: '3. หากป้ายทะเบียนรถแท็กซี่ Grab ไม่ตรงกับในแอป และหากเขียนตัวอักษรภาษาไทยบนป้ายทะเบียนไม่คล่องควรทำอย่างไร?',
+              en: '3. Regarding Grab Taxi: What if the license plate does not match the app, or what if someone cannot write Thai characters on the plate well?'
+            },
+            a: {
+              th: 'ถ้าป้ายทะเบียนรถไม่ตรงกับในแอป เราจะแจ้งกับเจ้าหน้าที่ของ Grab เพื่อขอเปลี่ยนคันใหม่ หรือยกเลิกแล้วไปใช้บริการรถประเภทอื่นแทน (ส่วนการบันทึกเลขทะเบียนสามารถถ่ายภาพป้ายทะเบียนส่งต่อได้)',
+              en: 'If the license plate does not match the app, notify the Grab staff to request a replacement vehicle, or cancel and switch to another transport option. (You can also take a clear photo of the plate instead of writing Thai characters manually.)'
+            }
+          },
+          {
+            q: {
+              th: '4. ขอคำแนะนำเพิ่มเติมเรื่องการถ่ายรูปป้ายทะเบียนรถ และควรทำอย่างไรหากคนขับปฏิเสธไม่ให้ถ่ายรูป?',
+              en: '4. Could we have more details about taking photos of license plates, and what should we do if the driver refuses to let us take a photo or give this information?'
+            },
+            a: {
+              th: 'ขอพูดด้วยความนับถือและอย่างอ่อนโยนว่า เราแค่ขอส่งข้อมูลนี้ให้เพื่อนของเราที่รอรับอยู่ที่โรงแรมเท่านั้น เมื่อใช้เสร็จเราจะลบข้อมูลทิ้งครับ',
+              en: 'Speak respectfully and politely, explaining that we only need to send this information to our friends waiting to welcome them at the hotel, and that we will delete the photo as soon as they arrive.'
+            }
+          },
+          {
+            q: {
+              th: '5. หากป้ายทะเบียนรถเก่าจนมองไม่ชัด หรือเบอร์โทรคนขับในรถไม่ถูกต้อง เราจะติดต่อ Delegate ได้อย่างไร?',
+              en: '5. What if the license plate is unclear because it is old, or the taxi driver\'s phone number inside the car is incorrect—how would we contact the delegate?'
+            },
+            a: {
+              th: 'ถ้าป้ายทะเบียนไม่ชัดเจน ให้ถ่ายภาพแบบฟอร์มคู่กับบัตรคิวที่กดออกจากตู้ แต่ถ้าข้อมูลไม่ตรงกันให้ขอเรียกคันใหม่ครับ',
+              en: 'If the license plate is unclear, take a photo of the form together with the printed taxi queue ticket from the kiosk. However, if the vehicle/driver details do not match, request a new taxi.'
+            }
+          }
+        ]
+      },
+      {
+        category: { th: 'สวัสดิการและการนับชั่วโมงอาสาสมัคร (Shifts & Volunteer Hours)', en: 'Shifts & Volunteer Hours' },
+        icon: 'clock',
+        items: [
+          {
+            q: {
+              th: '1. การรับประทานอาหารของอาสาสมัคร Runner มีการจัดเวลาพักในกะให้อย่างไร?',
+              en: '1. How are meal breaks arranged during Runner shifts?'
+            },
+            a: {
+              th: 'เราจะไม่มีเวลาพักทานข้าวในระหว่างการทำงาน 4 ชั่วโมงนั้น ขอให้พี่น้องทานอาหารก่อนเริ่มเวลา หรือรอหลังจากจบเวลานั้น (แต่ถ้าช่วงเวลานั้นไม่มี Delegate มาเป็นระยะเวลานานพอสมควร พี่น้องสามารถสลับพักไปทานข้าวได้ครับ)',
+              en: 'There is no scheduled meal break during the 4-hour shift. Please eat before your shift begins or after it ends (however, if there is a long period with no arriving Delegates, brothers and sisters may take turns stepping out to eat).'
+            }
+          },
+          {
+            q: {
+              th: '2. ชั่วโมงทำงาน Runner สามารถนับเป็นชั่วโมงประกาศได้ไหม?',
+              en: '2. Can Runner volunteer hours be counted toward ministry/service hours?'
+            },
+            a: {
+              th: 'ถ้าเป็นผู้รับใช้เต็มเวลา สามารถนับเครดิตชั่วโมงได้ครับ',
+              en: 'If you are in full-time service, these hours can be credited.'
+            }
+          }
+        ]
+      }
+    ];
+
+    // 4. Venue Guide Dataset (Floors 4, 3, 2, 1, B)
+    const venueData = [
+      {
+        id: 'F4',
+        code: 'Floor 4',
+        badge: { th: 'ผู้โดยสารขาออก', en: 'Departures' },
+        title: { th: 'ชั้น 4 : ห้องโถงผู้โดยสารขาออก (Departures Hall)', en: 'Floor 4 : Departures Hall' },
+        desc: { th: 'เคาน์เตอร์เช็คอินสายการบินต่างๆ จุดตรวจค้นผู้โดยสารขาออก และจุดขอคืนภาษีมูลค่าเพิ่ม', en: 'Airline check-in rows (A–W), outbound security & immigration checkpoints, and VAT Refund counters.' },
+        highlights: [
+          { icon: 'receipt', text: { th: 'จุดประทับตราศุลกากร VAT Refund (บริเวณประตู 10)', en: 'Customs VAT Refund Inspection (Near Gate 10)' } },
+          { icon: 'briefcase', text: { th: 'จุดบริการห่อสัมภาระและฝากกระเป๋า (Left Luggage)', en: 'Baggage Wrapping & Left Luggage Storage' } }
+        ]
+      },
+      {
+        id: 'F3',
+        code: 'Floor 3',
+        badge: { th: 'ร้านอาหารและบริการ', en: 'Dining & Services' },
+        title: { th: 'ชั้น 3 : ศูนย์รวมร้านอาหาร ร้านค้า และจุดนัดพบ', en: 'Floor 3 : Restaurants, Shops & Meeting Points' },
+        desc: { th: 'ชั้นสำหรับพักผ่อน รับประทานอาหาร ร้านสะดวกซื้อ ร้านขายยา และห้องรับรองต่างๆ', en: 'Main dining concourse, convenience stores, pharmacies, airline lounges, and rest areas.' },
+        highlights: [
+          { icon: 'utensils', text: { th: 'ร้านอาหารไทย นานาชาติ และร้านกาแฟตลอดแนวอาคาร', en: 'Thai & International Restaurants and Cafes' } },
+          { icon: 'heart-pulse', text: { th: 'คลินิกเวชกรรมสมิติเวช (เปิดบริการ 24 ชั่วโมง)', en: 'Samitivej Medical Clinic (Open 24 Hours)' } },
+          { icon: 'shopping-bag', text: { th: 'ร้านสะดวกซื้อ (7-Eleven, Boots, Watson) และร้านขายยา', en: 'Convenience Stores & Pharmacies (Boots, Watson)' } }
+        ]
+      },
+      {
+        id: 'F2',
+        code: 'Floor 2',
+        badge: { th: 'ผู้โดยสารขาเข้า', en: 'Arrivals' },
+        title: { th: 'ชั้น 2 : ห้องโถงผู้โดยสารขาเข้า (Arrivals Hall)', en: 'Floor 2 : Arrivals Hall' },
+        desc: { th: 'พื้นที่ปฏิบัติงานหลักของอาสาสมัคร Information Desk จุดรับกระเป๋า ศุลกากร และจุดนัดพบโรงแรม', en: 'Primary volunteer duty zone, baggage claim exits, customs, SIM cards, and hotel meeting points.' },
+        highlights: [
+          { icon: 'info', text: { th: 'JW Information Desk: บริเวณประตู 8', en: 'JW Information Desk: Near Gate 8' } },
+          { icon: 'smartphone', text: { th: 'บูธจำหน่ายซิมการ์ดและอินเทอร์เน็ต (AIS, True, dtac)', en: 'Tourist SIM Card & Pocket Wi-Fi Booths (AIS, True, dtac)' } },
+          { icon: 'banknote', text: { th: 'จุดแลกเปลี่ยนเงินตราต่างประเทศ (ธนาคารชั้นนำ)', en: 'Foreign Currency Exchange Booths' } },
+          { icon: 'users', text: { th: 'จุดนัดพบ (Meeting Point) บริเวณประตู 3 และประตู 4', en: 'General Meeting Points at Gate 3 & Gate 4' } }
+        ]
+      },
+      {
+        id: 'F1',
+        code: 'Floor 1',
+        badge: { th: 'ขนส่งสาธารณะ', en: 'Public Transport' },
+        title: { th: 'ชั้น 1 : ศูนย์ขนส่งสาธารณะและศูนย์อาหารพนักงาน', en: 'Floor 1 : Ground Transportation & Food Court' },
+        desc: { th: 'จุดขึ้นรถแท็กซี่มิเตอร์ รถบัสเข้าเมือง รถเวียนฟรีไปสนามบินดอนเมือง และศูนย์อาหาร Magic Food Point', en: 'Public metered taxis, Airport LimoBus, free shuttle bus to Don Mueang Airport, and Magic Food Point.' },
+        highlights: [
+          { icon: 'car-taxi-front', text: { th: 'จุดกดบัตรคิวรถแท็กซี่สาธารณะ (ประตู 4 และ ประตู 7)', en: 'Public Metered Taxi Kiosks (Gate 4 & Gate 7)' } },
+          { icon: 'utensils-crossed', text: { th: 'Magic Food Point ศูนย์อาหารราคาประหยัด (ประตู 8)', en: 'Magic Food Point Budget Food Court (Near Gate 8)' } },
+          { icon: 'navigation', text: { th: 'รถโดยสารปรับอากาศเข้าเมือง (S1 ไปข้าวสาร / AOT Bus)', en: 'City Express Buses (S1 to Khao San / LimoBus)' } }
+        ]
+      },
+      {
+        id: 'FB',
+        code: 'Floor B',
+        badge: { th: 'รถไฟฟ้า ARL', en: 'Airport Rail Link' },
+        title: { th: 'ชั้น B : สถานีรถไฟฟ้าแอร์พอร์ต เรล ลิงก์ (Airport Rail Link)', en: 'Floor B : Airport Rail Link Station & Value Exchange' },
+        desc: { th: 'ชั้นใต้ดินเชื่อมต่อรถไฟฟ้าเข้าสู่ใจกลางกรุงเทพฯ และจุดแลกเปลี่ยนเงินตราเรทดี', en: 'Underground rail link station connecting to central Bangkok (Phaya Thai) and top-rate money changers.' },
+        highlights: [
+          { icon: 'train-front', text: { th: 'สถานีรถไฟฟ้า Airport Rail Link (เชื่อมต่อ BTS พญาไท / MRT เพชรบุรี)', en: 'Airport Rail Link Station (Connects to BTS Phaya Thai & MRT)' } },
+          { icon: 'coins', text: { th: 'โซนแลกเปลี่ยนเงินตราเรทพิเศษ (SuperRich, Value Plus)', en: 'Best-Rate Currency Exchange Zone (SuperRich, Value Plus)' } },
+          { icon: 'store', text: { th: 'ร้านค้าปลีก ร้านกาแฟ และจุดบริการชาร์จแบตเตอรี่', en: 'Retail Shops, Cafes & Mobile Charging Stations' } }
+        ]
+      }
+    ];
+    
+    // 5. Contacts & Keyman Dataset (Mapped to Runner Schedule Keymen)
+    const contactData = [
+      {
+        name: { th: 'Opoku, Michael (Michael Opoku)', en: 'Opoku, Michael' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '082-247-9016' }]
+      },
+      {
+        name: { th: 'Korhonen, Matti (Matti Korhonen)', en: 'Korhonen, Matti' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '064-403-6539' }]
+      },
+      {
+        name: { th: 'Muñoz Asencio, Mauricio (Mauricio Muñoz)', en: 'Muñoz Asencio, Mauricio' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '099-339-8270' }]
+      },
+      {
+        name: { th: 'Ruiz, Abraham David (Abraham Ruiz)', en: 'Ruiz, Abraham David' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '066-165-1352' }]
+      },
+      {
+        name: { th: 'Seol, Jae-ho (Jea-ho Seol)', en: 'Seol, Jae-ho' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '098-545-0921' }]
+      },
+      {
+        name: { th: 'Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)', en: 'Amphanan, Dittaporn (ดิฐษพร อัมพนันท์)' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '084-820-5696' }]
+      },
+      {
+        name: { th: 'Yoon, Daeyeol (Daeyeol Yoon)', en: 'Yoon, Daeyeol' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '063-345-6360' }]
+      },
+      {
+        name: { th: 'Roos, Mathias (Mathias Roos)', en: 'Roos, Mathias' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '082-282-8390' }]
+      },
+      {
+        name: { th: 'Phillips, Micah (Micah Phillips)', en: 'Phillips, Micah' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '088-280-4842' }]
+      },
+      {
+        name: { th: 'Khaengraeng, Ekkachai (แข็งแรง, เอกชัย)', en: 'Khaengraeng, Ekkachai (เอกชัย แข็งแรง)' },
+        role: { th: 'Keyman ประจำกะ', en: 'Shift Keyman' },
+        phones: [{ label: 'Tel', number: '086-856-8142' }]
+      }
+    ];
+
+    // ==================== RENDER & UI LOGIC ====================
+
+    function updateLanguageButtons() {
+      const enBtn = document.getElementById('lang-en');
+      const thBtn = document.getElementById('lang-th');
+      const mobEn = document.getElementById('mob-lang-en');
+      const mobTh = document.getElementById('mob-lang-th');
+
+      const activeClasses = 'bg-brand-primary text-white border-brand-primary shadow-2xs';
+      const inactiveClasses = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+
+      if (currentLang === 'en') {
+        enBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${activeClasses}`;
+        thBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${inactiveClasses}`;
+        mobEn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-brand-primary text-white transition-all cursor-pointer';
+        mobTh.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 transition-all cursor-pointer';
+      } else {
+        thBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${activeClasses}`;
+        enBtn.className = `py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${inactiveClasses}`;
+        mobTh.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-brand-primary text-white transition-all cursor-pointer';
+        mobEn.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 transition-all cursor-pointer';
+      }
+    }
+
+    function updateStaticTexts() {
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('scheduleSearch').placeholder = dict.searchPlaceholder;
+      document.documentElement.lang = currentLang;
+      updateLanguageButtons();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      updateStaticTexts();
+      renderSchedule();
+      renderFaq();
+      renderVenue();
+      renderContacts();
+    }
+
+    function switchSection(sectionId) {
+      currentSectionId = sectionId;
+
+      // Show only the selected section
+      document.querySelectorAll('.app-section').forEach(sec => {
+        if (sec.id === sectionId) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      // Update Desktop Sidebar active styles
+      document.querySelectorAll('#sidebarNav .nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-section') === sectionId;
+        const dot = btn.querySelector('.nav-dot');
+        if (isTarget) {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-light text-brand-primary cursor-pointer';
+          if (dot) dot.classList.remove('hidden');
+        } else {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-text transition-all cursor-pointer';
+          if (dot) dot.classList.add('hidden');
+        }
+      });
+
+      // Update Mobile & Tablet Bottom Navigation active styles
+      document.querySelectorAll('.bottom-nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-section') === sectionId;
+        const pill = btn.querySelector('.nav-pill');
+        const label = btn.querySelector('span');
+        if (isTarget) {
+          btn.classList.add('text-brand-primary');
+          btn.classList.remove('text-slate-500');
+          if (pill) {
+            pill.classList.add('bg-brand-light');
+            pill.classList.remove('bg-transparent');
+          }
+          if (label) {
+            label.classList.add('font-bold');
+            label.classList.remove('font-medium');
+          }
+        } else {
+          btn.classList.remove('text-brand-primary');
+          btn.classList.add('text-slate-500');
+          if (pill) {
+            pill.classList.remove('bg-brand-light');
+            pill.classList.add('bg-transparent');
+          }
+          if (label) {
+            label.classList.remove('font-bold');
+            label.classList.add('font-medium');
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSchedule() {
+      const query = document.getElementById('scheduleSearch').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
+
+      const grid = document.getElementById('scheduleGrid');
+      const emptyState = document.getElementById('scheduleEmpty');
+      const initialState = document.getElementById('scheduleInitial');
+
+      // By default (empty query), hide schedule cards and show initial search prompt
+      if (query === '') {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        emptyState.classList.add('hidden');
+        initialState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      initialState.classList.add('hidden');
+
+      const filtered = dutyData.filter(item => {
+        return item.keymen.some(k => k.toLowerCase().includes(query)) ||
+               item.volunteers.some(v => v.toLowerCase().includes(query));
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.classList.remove('hidden');
+      grid.classList.add('grid');
+      const dict = i18n[currentLang];
+
+      grid.innerHTML = filtered.map(item => {
+        const isPost = item.type === 'post';
+
+        // Keymen Block
+        let keymenHtml = '';
+        if (isPost) {
+          keymenHtml = `
+            <div class="mb-3.5 pb-3 border-b border-slate-200/70">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200">
+                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                ${dict.postConvLabel}
+              </span>
+            </div>
+          `;
+        } else if (item.keymen.length > 0) {
+          const kList = item.keymen.map(k => {
+            const isMatch = query !== '' && k.toLowerCase().includes(query);
+            return `
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs ${isMatch ? 'bg-brand-accent text-brand-text font-bold shadow-2xs' : 'bg-amber-50/90 text-amber-950 border border-amber-200/80 font-semibold'}">
+                <span class="truncate">${k}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded ml-1.5 shrink-0 ${isMatch ? 'bg-brand-text/15 text-brand-text' : 'bg-brand-accent/60 text-brand-text'}">Keyman</span>
+              </div>
+            `;
+          }).join('');
+          keymenHtml = `
+            <div class="mb-3.5 pb-3 border-b border-slate-200/70">
+              <p class="text-[11px] font-semibold text-slate-400 mb-1.5">${dict.keymenLabel}</p>
+              <div class="space-y-1">${kList}</div>
+            </div>
+          `;
+        }
+
+        // Volunteers Block
+        let volHtml = '';
+        if (item.volunteers.length === 0) {
+          volHtml = `
+            <div class="py-3 px-3 rounded-xl bg-white/70 border border-dashed border-slate-200 text-center text-xs text-slate-400">
+              ${dict.noVolLabel}
+            </div>
+          `;
+        } else {
+          volHtml = item.volunteers.map(vol => {
+            const isMatch = query !== '' && vol.toLowerCase().includes(query);
+            return `
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl text-xs ${isMatch ? 'bg-brand-primary text-white font-bold shadow-2xs' : 'bg-white text-slate-700 border border-slate-100'}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isMatch ? 'bg-amber-300' : 'bg-brand-primary'}"></span>
+                  <span class="truncate">${vol}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        return `
+          <div class="bg-brand-bg rounded-2xl border border-slate-200/70 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-light text-brand-primary border border-brand-primary/25">
+                  ${item.dateLabel} 2026
+                </span>
+                <span class="text-xs font-bold text-brand-text bg-white px-2.5 py-1 rounded-lg border border-slate-200/70 flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-primary"></i>
+                  ${item.time}
+                </span>
+              </div>
+
+              ${keymenHtml}
+
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-[11px] font-semibold text-slate-500">${dict.coworkersLabel}</p>
+                <span class="text-[11px] font-bold text-slate-400">(${item.volunteers.length})</span>
+              </div>
+              <div class="space-y-1.5">
+                ${volHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function clearScheduleSearch() {
+      document.getElementById('scheduleSearch').value = '';
+      renderSchedule();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = faqData.map((group, groupIdx) => `
+        <div class="${groupIdx > 0 ? 'pt-6' : ''}">
+          <div class="flex items-center gap-2.5 mb-3 px-1">
+            <div class="w-8 h-8 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+              <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-brand-text">${group.category[currentLang]}</h3>
+          </div>
+          <div class="space-y-2.5">
+            ${group.items.map((item, itemIdx) => `
+              <div class="accordion-item bg-brand-bg rounded-2xl border border-slate-200/70 overflow-hidden ${groupIdx === 0 && itemIdx === 0 ? 'active' : ''}">
+                <button onclick="this.parentElement.classList.toggle('active')" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-100/70 transition-colors cursor-pointer">
+                  <span class="font-bold text-sm text-brand-text">${item.q[currentLang]}</span>
+                  <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-brand-primary shrink-0 transition-transform duration-200"></i>
+                </button>
+                <div class="accordion-content px-5">
+                  <div class="pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
+                    ${item.a[currentLang]}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderVenue() {
+      const tabsContainer = document.getElementById('floorTabs');
+      tabsContainer.innerHTML = venueData.map(floor => {
+        const isActive = floor.id === currentFloorId;
+        return `
+          <button 
+            onclick="currentFloorId='${floor.id}'; renderVenue();" 
+            class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all border cursor-pointer ${
+              isActive 
+                ? 'bg-brand-primary text-white border-brand-primary shadow-2xs' 
+                : 'bg-brand-bg text-slate-600 border-slate-200/70 hover:bg-brand-light hover:text-brand-primary'
+            }"
+          >
+            ${floor.code}
+          </button>
+        `;
+      }).join('');
+
+      const activeFloor = venueData.find(f => f.id === currentFloorId);
+      const detailCard = document.getElementById('floorDetailCard');
+
+      detailCard.innerHTML = `
+        <div class="pb-5 border-b border-slate-200/80">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-brand-light text-brand-primary text-xs font-bold mb-2">
+            <span>${activeFloor.code}</span>
+            <span>•</span>
+            <span>${activeFloor.badge[currentLang]}</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-brand-text">${activeFloor.title[currentLang]}</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">${activeFloor.desc[currentLang]}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-5">
+          ${activeFloor.highlights.map(h => `
+            <div class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-slate-200/70">
+              <div class="w-9 h-9 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+                <i data-lucide="${h.icon}" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-700 leading-snug pt-0.5">${h.text[currentLang]}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById('contactGrid');
+      const dict = i18n[currentLang];
+
+      grid.innerHTML = contactData.map(person => {
+        const phonesHtml = person.phones.map(p => {
+          const cleanTel = p.number.replace(/[^+\d]/g, '');
+          return `
+            <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/70">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">${p.label}</span>
+                <span class="font-mono text-xs sm:text-sm font-bold text-brand-text break-all">${p.number}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button 
+                  onclick="copyPhone('${p.number}')" 
+                  class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 transition-colors cursor-pointer" 
+                  title="${dict.copyBtn}"
+                >
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <a 
+                  href="tel:${cleanTel}" 
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs transition-colors"
+                >
+                  <i data-lucide="phone" class="w-3 h-3"></i>
+                  <span>${dict.callBtn}</span>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-2xl p-5 border bg-brand-bg border-slate-200/70 transition-all flex flex-col justify-between">
+            <div class="mb-4">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white text-brand-primary border border-slate-200/80 mb-2">
+                ${person.role[currentLang]}
+              </span>
+              <h3 class="text-base font-bold text-brand-text leading-snug">${person.name[currentLang]}</h3>
+            </div>
+
+            <div class="space-y-2">
+              ${phonesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // Copy Phone Helper (with fallback for sandboxed iframes)
+    function copyPhone(phone) {
+      const showToast = () => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = `${i18n[currentLang].copiedToast} (${phone})`;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(phone).then(showToast).catch(() => fallbackCopy(phone, showToast));
+      } else {
+        fallbackCopy(phone, showToast);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (err) {}
+      document.body.removeChild(textArea);
+    }
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStaticTexts();
+      renderSchedule();
+      renderFaq();
+      renderVenue();
+      renderContacts();
+      switchSection('home');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
