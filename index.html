@@ -162,7 +162,7 @@
         VOLUNTEER GUIDE
       </div>
 
-      <!-- 5 Navigation Items -->
+      <!-- Navigation Items -->
       <nav class="space-y-1.5" id="sidebarNav">
         <button type="button" data-section="home" onclick="switchSection('home')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-light text-brand-primary cursor-pointer">
           <div class="flex items-center gap-3">
@@ -214,7 +214,7 @@
       </nav>
     </div>
 
-    <!-- Bottom Language Switcher (Matching Reference Style) -->
+    <!-- Bottom Language Switcher -->
     <div class="p-6 border-t border-slate-100">
       <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-3" data-i18n="languageLabel">
         LANGUAGE
@@ -238,7 +238,7 @@
       <!-- ==================== 1. HOME SECTION ==================== -->
       <section id="home" class="app-section space-y-8">
         
-        <!-- Hero Banner Card (Exact Layout Match) -->
+        <!-- Hero Banner Card -->
         <div class="bg-white rounded-3xl shadow-xs border border-slate-200/70 overflow-hidden grid grid-cols-1 xl:grid-cols-12">
           
           <!-- Left Text Column -->
@@ -273,7 +273,7 @@
           </div>
         </div>
 
-        <!-- Quick Access Section (Matching 4-Column Cards) -->
+        <!-- Quick Access Section -->
         <div>
           <h2 class="text-lg font-bold text-brand-text mb-4" data-i18n="quickAccessTitle">Quick access</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -332,11 +332,12 @@
         <div class="mb-6">
           <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secScheduleTag">VOLUNTEER ROSTER</span>
           <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secScheduleTitle">Duty Schedule</h2>
-          <p class="text-sm text-slate-500 mt-1" data-i18n="secScheduleDesc">Search your name to view your assigned shift, counter post, and fellow teammates.</p>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secScheduleDesc">Search your name or filter by date and shift time to view assigned rosters.</p>
         </div>
 
-        <!-- Search Bar -->
-        <div class="bg-brand-bg p-4 rounded-2xl mb-6">
+        <!-- Search & Filter Control Box -->
+        <div class="bg-brand-bg p-4 sm:p-5 rounded-2xl mb-6 space-y-4 border border-slate-200/60">
+          <!-- Name Search Input -->
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input 
@@ -346,19 +347,71 @@
               placeholder="Search volunteer or Keyman name e.g. Aikawa, Amphanan, Park..." 
               class="w-full pl-10 pr-9 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
             />
-            <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+            <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" title="Clear search">
               <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Date & Shift Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <!-- Date Dropdown -->
+            <div>
+              <label for="dateFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-primary"></i>
+                <span data-i18n="filterDateLabel">Filter by Date</span>
+              </label>
+              <div class="relative">
+                <select 
+                  id="dateFilter" 
+                  onchange="onDateFilterChange(this.value)"
+                  class="w-full appearance-none pl-3.5 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent cursor-pointer"
+                >
+                  <!-- Rendered by JS -->
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <!-- Shift Time Dropdown -->
+            <div>
+              <label for="shiftTimeFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-primary"></i>
+                <span data-i18n="filterShiftLabel">Filter by Shift Time</span>
+              </label>
+              <div class="relative">
+                <select 
+                  id="shiftTimeFilter" 
+                  onchange="onShiftFilterChange(this.value)"
+                  class="w-full appearance-none pl-3.5 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent cursor-pointer"
+                >
+                  <!-- Rendered by JS -->
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Status & Reset Bar -->
+          <div id="activeFilterBar" class="hidden pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
+            <span id="filterResultCount" class="text-xs font-semibold text-slate-600"></span>
+            <button 
+              type="button" 
+              onclick="resetScheduleFilters()" 
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-dark bg-white px-3 py-1.5 rounded-lg border border-brand-primary/25 transition-colors cursor-pointer"
+            >
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="resetFiltersBtn">Reset Filters</span>
             </button>
           </div>
         </div>
 
-        <!-- Initial Prompt State (Before Searching) -->
+        <!-- Initial Prompt State (Before Searching or Filtering) -->
         <div id="scheduleInitial" class="text-center py-12 bg-brand-bg rounded-2xl border border-dashed border-slate-300">
           <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-primary flex items-center justify-center mx-auto mb-3">
-            <i data-lucide="search" class="w-6 h-6"></i>
+            <i data-lucide="calendar-search" class="w-6 h-6"></i>
           </div>
-          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">ค้นหารายชื่ออาสาสมัคร</p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม</p>
+          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">Search Volunteer or Select Date / Shift</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto px-4" data-i18n="initialSearchSub">Type a volunteer name, or select a specific date and shift time above to view the roster.</p>
         </div>
 
         <!-- Schedule Cards Grid -->
@@ -369,8 +422,16 @@
         <!-- Empty Search State -->
         <div id="scheduleEmpty" class="hidden text-center py-10 bg-brand-bg rounded-2xl border border-dashed border-slate-300">
           <i data-lucide="user-x" class="w-9 h-9 text-slate-400 mx-auto mb-2"></i>
-          <p class="font-bold text-sm text-brand-text" data-i18n="noResultTitle">No matching volunteer found</p>
-          <p class="text-xs text-slate-500 mt-1" data-i18n="noResultSub">Try checking the spelling or search with another name.</p>
+          <p class="font-bold text-sm text-brand-text" data-i18n="noResultTitle">No matching shifts found</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="noResultSub">Try adjusting the date, shift time, or search keyword.</p>
+          <button 
+            type="button" 
+            onclick="resetScheduleFilters()" 
+            class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold transition-colors cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span data-i18n="resetFiltersBtn">Reset Filters</span>
+          </button>
         </div>
       </section>
 
@@ -492,10 +553,12 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // Default language set to English ('en') to match the clean visual reference, toggleable to Thai ('th') anytime
+    // State Variables
     let currentLang = 'en';
     let currentFloorId = 'F4';
     let currentSectionId = 'home';
+    let selectedDateFilter = 'ALL';
+    let selectedShiftFilter = 'ALL';
 
     // 1. Translations Dictionary
     const i18n = {
@@ -531,12 +594,18 @@
         qa5Desc: 'Delegate hotels list & Google Maps GPS links.',
         secScheduleTag: 'RUNNER ROSTER • 2–17 DEC 2026',
         secScheduleTitle: 'Duty Schedule (58 Shifts)',
-        secScheduleDesc: 'Search your name to view your assigned date, shift time, Keymen, and fellow teammates.',
+        secScheduleDesc: 'Search your name or filter by date and shift time to view assigned rosters.',
         searchPlaceholder: 'Search volunteer or Keyman e.g. Aikawa, Amphanan, Park...',
-        initialSearchTitle: 'Search Volunteer Name',
-        initialSearchSub: 'Type a volunteer or Keyman name above to view assigned dates, shift times, and teammates.',
-        noResultTitle: 'No matching volunteer found',
-        noResultSub: 'Please check the spelling or try searching with another name.',
+        filterDateLabel: 'Filter by Date',
+        filterShiftLabel: 'Filter by Shift Time',
+        allDatesOption: 'All Dates',
+        allShiftsOption: 'All Shift Times',
+        resetFiltersBtn: 'Reset Filters',
+        showingShiftsText: 'Showing {count} shift(s)',
+        initialSearchTitle: 'Search Volunteer or Select Date / Shift',
+        initialSearchSub: 'Type a volunteer name, or select a specific date and shift time above to view the roster.',
+        noResultTitle: 'No matching shifts found',
+        noResultSub: 'Try adjusting the date, shift time, or search keyword.',
         keymenLabel: 'Keymen on duty:',
         coworkersLabel: 'Volunteers on duty:',
         noVolLabel: 'Keyman-only shift (0 volunteers)',
@@ -596,12 +665,18 @@
         qa5Desc: 'รายชื่อโรงแรมของ Delegate และลิงก์เปิด GPS',
         secScheduleTag: 'ตารางเวรปฏิบัติงาน RUNNER • 2–17 ธ.ค. 2026',
         secScheduleTitle: 'Duty Schedule (ตารางการทำงาน 58 กะ)',
-        secScheduleDesc: 'พิมพ์ชื่อเพื่อค้นหาวัน เวลาเข้างาน Keyman และทีมอาสาสมัครที่ปฏิบัติงานร่วมกัน',
+        secScheduleDesc: 'พิมพ์ชื่อ หรือเลือกตัวกรองวันและกะเวลาเข้างาน เพื่อดูรายชื่อ Keyman และเพื่อนร่วมทีม',
         searchPlaceholder: 'ค้นหารายชื่ออาสาสมัคร หรือ Keyman เช่น Aikawa, อัมพนันท์, Park...',
-        initialSearchTitle: 'ค้นหารายชื่ออาสาสมัคร',
-        initialSearchSub: 'พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม',
-        noResultTitle: 'ไม่พบรายชื่ออาสาสมัครที่ค้นหา',
-        noResultSub: 'กรุณาตรวจสอบตัวสะกด หรือลองค้นหาด้วยชื่ออื่น',
+        filterDateLabel: 'กรองตามวันที่ (Date)',
+        filterShiftLabel: 'กรองตามกะเวลา (Shift Time)',
+        allDatesOption: 'ทุกวัน (All Dates)',
+        allShiftsOption: 'ทุกกะเวลา (All Shifts)',
+        resetFiltersBtn: 'ล้างตัวกรอง',
+        showingShiftsText: 'แสดงทั้งหมด {count} กะงาน',
+        initialSearchTitle: 'ค้นหารายชื่อ หรือเลือกวัน / กะเวลา',
+        initialSearchSub: 'พิมพ์ชื่ออาสาสมัคร หรือกดเลือกวันที่และกะเวลาด้านบนเพื่อดูตารางปฏิบัติงาน',
+        noResultTitle: 'ไม่พบกะงานหรือรายชื่อที่ตรงกับเงื่อนไข',
+        noResultSub: 'ลองเปลี่ยนวันที่ กะเวลา หรือคำค้นหาใหม่อีกครั้ง',
         keymenLabel: 'Keyman ประจำกะ:',
         coworkersLabel: 'อาสาสมัครที่ปฏิบัติงานร่วมกัน:',
         noVolLabel: 'กะเฉพาะ Keyman (ไม่มีอาสาสมัครเพิ่มเติม)',
@@ -631,7 +706,7 @@
       }
     };
 
-    // 2. Real Runners Duty Schedule Dataset (58 Shifts from runner.pdf)
+    // 2. Real Runners Duty Schedule Dataset (58 Shifts)
     const dutyData = [
       // Wed 2 Dec 2026
       { dateCode: '2 Dec', dateLabel: 'Wed 2 Dec', time: '00:00-04:00', type: 'regular', keymen: ['Amphanan, Dittaporn (อัมพนันท์, ดิฐษพร)'], volunteers: [] },
@@ -716,7 +791,7 @@
       { dateCode: '17 Dec', dateLabel: 'Thu 17 Dec', time: '14:00-16:00', type: 'post', keymen: [], volunteers: ['Sangchan, Surangkhana (แสงจันทร์, สุรางคนา)', 'Sylvander, Åsa'] }
     ];
 
-    // 3. FAQ Dataset (From On-site Training Meeting Q&A, Bilingual TH/EN)
+    // 3. FAQ Dataset
     const faqData = [
       {
         category: { th: 'ขั้นตอนการทำงานและการประสานงาน (Workflow & Coordination)', en: 'Workflow & Coordination' },
@@ -922,7 +997,7 @@
       }
     ];
 
-    // 5. Contacts & Keyman Dataset (Mapped to Runner Schedule Keymen)
+    // 5. Contacts & Keyman Dataset
     const contactData = [
       {
         name: { th: 'Opoku, Michael (Michael Opoku)', en: 'Opoku, Michael' },
@@ -979,7 +1054,7 @@
         role: { th: 'Information Desk Overseer', en: 'Information Desk Overseer' },
         phones: [{ label: 'Tel', number: '084-575-9404' }]
       },
-       {
+      {
         name: { th: 'Park, Hwan woo', en: 'Park, Hwan woo' },
         role: { th: 'BKK Airport Overseer', en: 'BKK Airport Overseer' },
         phones: [{ label: 'Tel', number: '080-590-5464' }]
@@ -1071,6 +1146,7 @@
     function setLanguage(lang) {
       currentLang = lang;
       updateStaticTexts();
+      renderScheduleFilters();
       renderSchedule();
       renderFaq();
       renderVenue();
@@ -1136,6 +1212,71 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // ==================== SCHEDULE FILTER FUNCTIONS ====================
+
+    function renderScheduleFilters() {
+      const dict = i18n[currentLang];
+      const dateSelect = document.getElementById('dateFilter');
+      const shiftSelect = document.getElementById('shiftTimeFilter');
+      if (!dateSelect || !shiftSelect) return;
+
+      // Extract unique dates preserving chronological order
+      const uniqueDates = [];
+      const seenDates = new Set();
+      dutyData.forEach(item => {
+        if (!seenDates.has(item.dateCode)) {
+          seenDates.add(item.dateCode);
+          uniqueDates.push({ code: item.dateCode, label: item.dateLabel });
+        }
+      });
+
+      // Render Date Filter Dropdown Options
+      let dateOptionsHtml = `<option value="ALL" ${selectedDateFilter === 'ALL' ? 'selected' : ''}>${dict.allDatesOption}</option>`;
+      dateOptionsHtml += uniqueDates.map(d => `
+        <option value="${d.code}" ${selectedDateFilter === d.code ? 'selected' : ''}>${d.label} 2026</option>
+      `).join('');
+
+      dateSelect.innerHTML = dateOptionsHtml;
+
+      // Extract shift times available for the currently selected date (or all dates)
+      const relevantItems = selectedDateFilter === 'ALL'
+        ? dutyData
+        : dutyData.filter(item => item.dateCode === selectedDateFilter);
+
+      const uniqueTimes = Array.from(new Set(relevantItems.map(item => item.time))).sort();
+
+      // Reset shift filter if current selection doesn't exist on the chosen date
+      if (selectedShiftFilter !== 'ALL' && !uniqueTimes.includes(selectedShiftFilter)) {
+        selectedShiftFilter = 'ALL';
+      }
+
+      let optionsHtml = `<option value="ALL">${dict.allShiftsOption}</option>`;
+      optionsHtml += uniqueTimes.map(t => `
+        <option value="${t}" ${selectedShiftFilter === t ? 'selected' : ''}>${t}</option>
+      `).join('');
+
+      shiftSelect.innerHTML = optionsHtml;
+    }
+
+    function onDateFilterChange(dateCode) {
+      selectedDateFilter = dateCode;
+      renderScheduleFilters();
+      renderSchedule();
+    }
+
+    function onShiftFilterChange(shiftTime) {
+      selectedShiftFilter = shiftTime;
+      renderSchedule();
+    }
+
+    function resetScheduleFilters() {
+      selectedDateFilter = 'ALL';
+      selectedShiftFilter = 'ALL';
+      document.getElementById('scheduleSearch').value = '';
+      renderScheduleFilters();
+      renderSchedule();
+    }
+
     function renderSchedule() {
       const query = document.getElementById('scheduleSearch').value.trim().toLowerCase();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
@@ -1143,24 +1284,37 @@
       const grid = document.getElementById('scheduleGrid');
       const emptyState = document.getElementById('scheduleEmpty');
       const initialState = document.getElementById('scheduleInitial');
+      const activeFilterBar = document.getElementById('activeFilterBar');
+      const filterResultCount = document.getElementById('filterResultCount');
+      const dict = i18n[currentLang];
 
-      // By default (empty query), hide schedule cards and show initial search prompt
-      if (query === '') {
+      const hasActiveCriteria = query !== '' || selectedDateFilter !== 'ALL' || selectedShiftFilter !== 'ALL';
+
+      // When no search text and no filters are selected, show initial search prompt
+      if (!hasActiveCriteria) {
         grid.innerHTML = '';
         grid.classList.add('hidden');
         grid.classList.remove('grid');
         emptyState.classList.add('hidden');
+        activeFilterBar.classList.add('hidden');
         initialState.classList.remove('hidden');
         lucide.createIcons();
         return;
       }
 
       initialState.classList.add('hidden');
+      activeFilterBar.classList.remove('hidden');
 
       const filtered = dutyData.filter(item => {
-        return item.keymen.some(k => k.toLowerCase().includes(query)) ||
-               item.volunteers.some(v => v.toLowerCase().includes(query));
+        const matchesDate = selectedDateFilter === 'ALL' || item.dateCode === selectedDateFilter;
+        const matchesShift = selectedShiftFilter === 'ALL' || item.time === selectedShiftFilter;
+        const matchesQuery = query === '' ||
+          item.keymen.some(k => k.toLowerCase().includes(query)) ||
+          item.volunteers.some(v => v.toLowerCase().includes(query));
+        return matchesDate && matchesShift && matchesQuery;
       });
+
+      filterResultCount.textContent = dict.showingShiftsText.replace('{count}', filtered.length);
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -1174,7 +1328,6 @@
       emptyState.classList.add('hidden');
       grid.classList.remove('hidden');
       grid.classList.add('grid');
-      const dict = i18n[currentLang];
 
       grid.innerHTML = filtered.map(item => {
         const isPost = item.type === 'post';
@@ -1483,6 +1636,7 @@
     // Initialize App
     document.addEventListener('DOMContentLoaded', () => {
       updateStaticTexts();
+      renderScheduleFilters();
       renderSchedule();
       renderFaq();
       renderVenue();
